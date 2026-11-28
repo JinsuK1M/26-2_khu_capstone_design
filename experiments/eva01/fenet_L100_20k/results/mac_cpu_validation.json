@@ -1,0 +1,265 @@
+{
+  "state": "completed",
+  "scope": "원본 및 정적 ONNX CPU 수치 검사. 실제 보드/FENet NPU/코덱/DRNet/전체 검출/mAP 검증 아님.",
+  "onnxruntime": "1.23.2",
+  "bundle_checks": {
+    "onnx_sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+    "ids_sha256": "b104c25b842dd754cc5b669f737e195e86811f8f1bc7fd8f58ac33587f979706",
+    "full_coco500_comparison": {
+      "status": "not_checked",
+      "reason": "기존 보드 COCO500 manifest가 이 장비에 없음"
+    }
+  },
+  "original_graph": {
+    "nodes": 283,
+    "ops": {
+      "Constant": 87,
+      "Mod": 2,
+      "Sub": 5,
+      "Div": 14,
+      "Cast": 12,
+      "Unsqueeze": 10,
+      "Concat": 9,
+      "Shape": 7,
+      "Gather": 7,
+      "ConstantOfShape": 1,
+      "Reshape": 5,
+      "Slice": 13,
+      "Transpose": 14,
+      "Pad": 1,
+      "Split": 6,
+      "Conv": 20,
+      "Add": 18,
+      "Mul": 31,
+      "Pow": 6,
+      "ReduceMean": 6,
+      "Sqrt": 6,
+      "Squeeze": 2,
+      "Abs": 1
+    },
+    "domains": [
+      ""
+    ]
+  },
+  "original_vs_torch": [
+    {
+      "sample": 0,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 1.1444091796875e-05,
+      "mean_abs": 7.819077124043222e-07,
+      "relative_l2": 3.0840356582742334e-07,
+      "cosine": 0.9999999999999407
+    },
+    {
+      "sample": 1,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 7.58919817162646e-07,
+      "relative_l2": 3.021058100204068e-07,
+      "cosine": 0.999999999999938
+    },
+    {
+      "sample": 2,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 1.1444091796875e-05,
+      "mean_abs": 8.194934165784221e-07,
+      "relative_l2": 3.027319842009684e-07,
+      "cosine": 0.9999999999999395
+    }
+  ],
+  "fixed_graph": {
+    "nodes": 100,
+    "ops": {
+      "Pad": 1,
+      "Split": 6,
+      "Conv": 20,
+      "Concat": 6,
+      "Slice": 12,
+      "Pow": 6,
+      "ReduceMean": 6,
+      "Add": 12,
+      "Sqrt": 6,
+      "Div": 6,
+      "Mul": 13,
+      "Unsqueeze": 2,
+      "Reshape": 2,
+      "Transpose": 1,
+      "Squeeze": 1
+    },
+    "domains": [
+      ""
+    ]
+  },
+  "fixed_vs_torch": [
+    {
+      "sample": 0,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 1.33514404296875e-05,
+      "mean_abs": 8.193003743094273e-07,
+      "relative_l2": 3.2212268911661223e-07,
+      "cosine": 0.9999999999999388
+    },
+    {
+      "sample": 1,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 8.008544463145029e-07,
+      "relative_l2": 3.1870971069381044e-07,
+      "cosine": 0.9999999999999278
+    },
+    {
+      "sample": 2,
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "dtype": "float32",
+      "max_abs": 1.1444091796875e-05,
+      "mean_abs": 8.5596107918145e-07,
+      "relative_l2": 3.147372671295503e-07,
+      "cosine": 0.9999999999999366
+    }
+  ],
+  "fixed_vs_original": [
+    {
+      "sample": 0,
+      "max_abs": 7.62939453125e-06,
+      "mean_abs": 5.352938089823548e-07,
+      "relative_l2": 2.172973237311998e-07,
+      "cosine": 0.999999999999967
+    },
+    {
+      "sample": 1,
+      "max_abs": 1.33514404296875e-05,
+      "mean_abs": 5.221832317165504e-07,
+      "relative_l2": 2.1796975563684908e-07,
+      "cosine": 0.9999999999999646
+    },
+    {
+      "sample": 2,
+      "max_abs": 7.62939453125e-06,
+      "mean_abs": 5.5710769147012e-07,
+      "relative_l2": 2.11122209643139e-07,
+      "cosine": 0.999999999999965
+    }
+  ],
+  "fixed_model": {
+    "parent_onnx_sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+    "onnx_sha256": "34617e0aa0e57a8e0dd7d88117ee93247c86236c29f23228b2c73f187634de08",
+    "onnx_bytes": 77949286,
+    "input_shape": [
+      1,
+      1408,
+      22,
+      22
+    ],
+    "output_shape": [
+      1,
+      256,
+      12,
+      12
+    ],
+    "source": "ONNX Runtime BASIC optimization/constant folding; fixed input only",
+    "onnxruntime": "1.23.2",
+    "cpu_samples_passed": 3,
+    "fixed_vs_torch": [
+      {
+        "sample": 0,
+        "shape": [
+          1,
+          256,
+          12,
+          12
+        ],
+        "dtype": "float32",
+        "max_abs": 1.33514404296875e-05,
+        "mean_abs": 8.193003743094273e-07,
+        "relative_l2": 3.2212268911661223e-07,
+        "cosine": 0.9999999999999388
+      },
+      {
+        "sample": 1,
+        "shape": [
+          1,
+          256,
+          12,
+          12
+        ],
+        "dtype": "float32",
+        "max_abs": 9.5367431640625e-06,
+        "mean_abs": 8.008544463145029e-07,
+        "relative_l2": 3.1870971069381044e-07,
+        "cosine": 0.9999999999999278
+      },
+      {
+        "sample": 2,
+        "shape": [
+          1,
+          256,
+          12,
+          12
+        ],
+        "dtype": "float32",
+        "max_abs": 1.1444091796875e-05,
+        "mean_abs": 8.5596107918145e-07,
+        "relative_l2": 3.147372671295503e-07,
+        "cosine": 0.9999999999999366
+      }
+    ],
+    "fixed_vs_original": [
+      {
+        "sample": 0,
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 5.352938089823548e-07,
+        "relative_l2": 2.172973237311998e-07,
+        "cosine": 0.999999999999967
+      },
+      {
+        "sample": 1,
+        "max_abs": 1.33514404296875e-05,
+        "mean_abs": 5.221832317165504e-07,
+        "relative_l2": 2.1796975563684908e-07,
+        "cosine": 0.9999999999999646
+      },
+      {
+        "sample": 2,
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 5.5710769147012e-07,
+        "relative_l2": 2.11122209643139e-07,
+        "cosine": 0.999999999999965
+      }
+    ]
+  }
+}

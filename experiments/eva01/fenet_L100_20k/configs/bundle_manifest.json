@@ -1,0 +1,50 @@
+{
+  "bundle_source": "FCM teammate supplied bundle_fenet_L100_20k folder and ZIP",
+  "reported_tar_gz_sha256": "b7190eb235d7ea3920228b7da7e6a01e54ff38c4addfa5ef856f4cf86f51821e",
+  "received_container": "ZIP, not the reported tar.gz",
+  "received_zip_sha256": "ad4af63fac4fc0250ab4436ab79e1f35705cfafa8000576dcaefe127e4bd2be9",
+  "received_zip_matches_extracted_files": true,
+  "files": {
+    "coco500_ids.txt": {
+      "sha256": "b104c25b842dd754cc5b669f737e195e86811f8f1bc7fd8f58ac33587f979706",
+      "bytes": 3404
+    },
+    "fenet_eva_k4.onnx": {
+      "sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+      "bytes": 77975234
+    },
+    "samples/input_0.npy": {
+      "sha256": "646ef8a854df434a13c877352a4a0d41a139d4502e0f151a87c656b34317b431",
+      "bytes": 2726016
+    },
+    "samples/input_1.npy": {
+      "sha256": "5e16baaa404d0c2424252c931c1c0a865ef80f4c9d6d6f67c5c2dbdb67756e31",
+      "bytes": 2726016
+    },
+    "samples/input_2.npy": {
+      "sha256": "a2c0417caf7430ff96d9d9b3655daa50f58cf3dad48ff2faf46e7db4bfc05cc2",
+      "bytes": 2726016
+    },
+    "samples/output_torch_0.npy": {
+      "sha256": "3b4a5b5ea69ba24699cd52fa930337ec569230ea3daccd1432c840dd27881fca",
+      "bytes": 147584
+    },
+    "samples/output_torch_1.npy": {
+      "sha256": "0876946496edfe73c1db4c1d02be155f87e7523d2497388a408c2db138ed0f06",
+      "bytes": 147584
+    },
+    "samples/output_torch_2.npy": {
+      "sha256": "c5ee22b84d967bb0fabd6bd5644ec449b09bcc321e4cbb9a2b43ffef4bff5b8b",
+      "bytes": 147584
+    },
+    "spec.json": {
+      "sha256": "233e3d85678eea3186aec20f2dfd70146ebaeffafdfebb3ee04ecd11c1dd8d2b",
+      "bytes": 1471
+    },
+    "verify_onnx.py": {
+      "sha256": "ca4917ff9ca826f5135b722138083f3c069fb3af96b35c04519a234b43afecb5",
+      "bytes": 2486
+    }
+  },
+  "scope": "내부 모델·샘플 무결성 기록. 원래 tar.gz의 전체 해시는 원본 tar.gz 부재로 미확인."
+}

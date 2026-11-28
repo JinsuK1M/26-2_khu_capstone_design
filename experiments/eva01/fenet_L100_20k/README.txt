@@ -1,0 +1,61 @@
+EVA-01 FENet L100 20k 보드 변환 검사
+
+팀원 제공: 2만 장, L100, 22 epoch 최종 FENet. 8.7만 장 최종본과 별도 보존한다.
+이 폴더의 원본 번들/샘플은 수정하지 않는다. 기존 EVA 앞4블록과 YOLOX 파일도 변경하지 않는다.
+
+입력: float32 NCHW (1,1408,22,22), 이미 계산한 raw EVA k4 특징.
+출력: float32 NCHW (1,256,12,12), 코덱에 넣기 전 학습 압축 특징 y.
+이미지 RGB/mean/std 정규화를 FENet 입력에 다시 적용하지 않는다.
+출력 y 자체는 HEVC/HM 비트스트림이 아니며 아직10비트 양자화하지 않았다.
+후속 CPU10비트 양자화와192x192 타일링/HM, DRNet/서버 연결은 이번 코드 범위 밖이다.
+
+원본 ONNX SHA256:
+e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd
+COCO500 ID 파일 SHA256:
+b104c25b842dd754cc5b669f737e195e86811f8f1bc7fd8f58ac33587f979706
+팀원 안내의 원래 tar.gz SHA256:
+b7190eb235d7ea3920228b7da7e6a01e54ff38c4addfa5ef856f4cf86f51821e
+실제 받은 것은 ZIP이므로 이 tar.gz 전체 해시는 원본 tar.gz 부재로 확인하지 못했다.
+받은 ZIP과 풀린 파일들은 파일별로 일치하며 모델은 spec.json 해시와 일치한다.
+받은 ZIP SHA256: ad4af63fac4fc0250ab4436ab79e1f35705cfafa8000576dcaefe127e4bd2be9
+
+Mac 확인: 원본 ONNX/PyTorch CPU 샘플3개 상대L2 약3.0e-7, 정적 후보 약3.1~3.2e-7.
+ONNX Runtime1.23.2 BASIC 상수 접기/최적화 후보는 표준 ONNX 연산만 포함하며
+283노드가100노드로 줄고 Shape/Gather/Cast/Mod가 제거됐다.
+원본 모델과 정적 후보의 차이는 상대L2 약2.1~2.2e-7. 재학습한 것이 아니다.
+이 검사는 NPU 변환/실행 성공이나 탐지 정확도/mAP 검증이 아니다.
+
+보드 위치:
+  ~/yolox_project/experiments/eva01_fenet_L100_20k
+기존 보드 가상환경:
+  ~/yolox_project/.venv
+보드 실행:
+  source ~/yolox_project/.venv/bin/activate
+  bash run_board.sh
+
+기본 fixed 검사 순서:
+1. 번들 무결성/샘플 및 기존 보드 COCO500 전체 ID 순서 비교(manifest가 있을 때).
+2. 보드 ONNX Runtime으로 정적 후보 생성 및 PyTorch CPU 샘플과 재검증.
+3. RKNN2.3.2, target rk3588, INT8 양자화 없이 빌드.
+4. 실제 RKNNLite CORE0, 특징 입력 data_format=nchw로 실행.
+5. 워밍업3회 후 샘플당5회 측정. 출력 변환/비교는 API 시간 밖에서 수행.
+6. 기존 EVA 보드 특징 파일이 있으면 같은 특징의 FENet ONNX CPU 출력과 추가 비교.
+
+원본 그래프를 직접 시험하려면:
+  bash run_board.sh original
+수정 전/정적 변환물과 빌드/실행 결과는 별도 variant·새 runs 폴더로 보존한다.
+기존 결과를 삭제하지 않고 configs/build_result_<variant>.json만 최신 빌드를 가리킨다.
+
+결과가 completed여도 확인한 것은 FENet 특징의 잠정 수치 기준(relativeL2<=0.02,
+cosine>=0.999)뿐이다. 이후 코덱 복원/최종 탐지/mAP는 실제 경로에서 별도 확인한다.
+컴파일러에 CPU 연산 배치가 있으면 혼합 실행이며 NPU 전용 실행으로 표현하지 않는다.
+새 Python 패키지는 설치하지 않는다. 기존 numpy/onnx/onnxruntime/RKNN 환경을 사용한다.
+
+출력: runs/board_check_<시각>.log, runs/build_<variant>_<시각>/report.json,
+runs/npu_<variant>_<시각>/report.json 및 npu_y_sample_*.npy.
+저장된 이전 보드 특징으로 연결한 경우 npu_y_saved_board_feature.npy와
+cpu_y_saved_board_feature.npy도 저장한다. 실제 prefix와 FENet의 연속 호출을
+측정한 것이 아니라 이미 저장된 prefix 출력 파일을 입력한 추가 검사다.
+
+팀원 본 학습 최종본이 오면 새 버전 폴더/해시/CPU 기준 샘플로 검사한다.
+파일 이름만 같다고 이20k 번들의 해시 검사나 샘플 비교를 생략하지 않는다.

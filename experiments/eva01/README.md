@@ -112,3 +112,12 @@ python -u src/pack_server_sample.py --run runs/npu_20261124_153821_484855
 서버 담당자 메시지에서 같은 체크포인트로 두 특징의 최종 검출 성공이 확인됐다. reference는 전체 실행과33개 모두 점수·박스 차이0이었다. 점수0.3 이상에서 reference33개/NPU30개 중29개가 같은 클래스로 대응했고, 대응한 검출은 최대 점수 차0.028·최대 박스 차1.46px·최소IoU0.98이었다. reference에만4개, NPU에만1개가 있었다. 서버 뒷부분 시간 약4.1~4.4초는 사진1장의 안내값이며 정식 반복/E2E 측정이나 mAP가 아니다. [메시지 근거 기록](results/server_split_message_20261124.json)을 별도 보존했다.
 
 FCM 담당자가 요청한 학습 특징은 [feature_collection/README.txt](feature_collection/README.txt)의 코드로 실제 보드에서 직접 수집할 수 있다. COCO train2017의 고정1000장을 준비하고 기존 v2 RKNN으로 float16 NCHW (1,1408,22,22)를 저장한다. 먼저20장으로 저장 규격을 확인한 뒤 같은 수집 폴더에서1000장까지 재개할 수 있다. 기존 val2017 평가500장은 사용하지 않는다. 로컬 전처리·데이터 보호·저장·가상 런타임 재개 검사를 거친 뒤, 실제 보드에서20장 점검 및1000장 수집까지 완료했다. NPY합계1,363,072,000B, 저장된 FP16의 추가 반올림 상대L2 최대값0.0이다. [실제 보드 수집 기록](results/feature_collection_1000_20261124.json)에 전달 묶음의 보고된 SHA256을 남겼다. 팀원 수신·학습은 아직 확인 전이다. 기존336/352 전처리 조건을 FCM 담당자와 공유한 뒤 학습에 사용해야 한다.
+
+
+## FENet L100 20k 번들 수령 및 보드 검사 준비
+
+FCM 담당자의2만 장 L100·22epoch 가중치를 별도 [fenet_L100_20k](fenet_L100_20k/README.txt) 폴더로 관리한다. 입력은 float32 NCHW (1,1408,22,22), 출력은 (1,256,12,12), opset13이다. 그래프에서 특징의 상하좌우에1칸씩 패딩해24x24가 되며, 출력공간은12x12다. 모델 원본은 spec.json 해시와 일치하고 COCO500 ID 파일은 전달받은 SHA256과 일치한다. 기존 보드 전체500 ID와의 대조는 보드 검사 스크립트가 해당 manifest를 찾아 수행한다.
+
+원본 ONNX는 로컬 CPU에서3개 샘플이 PyTorch 기준과 상대L2 약3.0e-7로 일치했다. ONNX Runtime BASIC 상수 접기/최적화 후보는283노드에서100노드로 줄고 Shape/Gather/Cast/Mod가 제거됐다. 정적 후보 대 PyTorch CPU 상대L2는 약3.1~3.2e-7이며 표준 ONNX 연산만 포함한다. [CPU 검사 결과](fenet_L100_20k/results/mac_cpu_validation.json)에 원본/정적 후보 비교를 구분했다. 실제 보드 변환·실행·코덱·DRNet·탐지 정확도는 아직 확인하지 않았다.
+
+받은 컨테이너는 ZIP이므로 팀원 안내의 원본 tar.gz 전체 해시는 검증하지 못했다. ZIP 내부와 풀린 파일의 일치 및 파일별 해시는 [번들 manifest](fenet_L100_20k/configs/bundle_manifest.json)에 기록했다. Git에는 코드·설정·검증 JSON만 올리고 팀원 ONNX/샘플 및 파생 모델은 별도 전달한다. 본 학습 최종본은 새로운 해시와 CPU 샘플을 받아 별도 버전으로 검사해야 한다.

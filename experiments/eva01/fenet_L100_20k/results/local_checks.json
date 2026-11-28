@@ -1,0 +1,47 @@
+{
+  "state": "passed",
+  "scope": "로컬 파일/그래프/CPU/배치 검사. 실제 보드 RKNN 변환/실행은 아직 아님.",
+  "source_onnx_hash_matches_spec": true,
+  "coco_ids_hash_matches_teammate": true,
+  "received_zip_matches_extracted_folder": true,
+  "reported_original_tar_gz_hash": "not_verified: only ZIP received",
+  "samples": 3,
+  "fixed_standard_ops_only": true,
+  "removed_shape_ops": [
+    "Shape",
+    "Gather",
+    "Cast",
+    "Mod"
+  ],
+  "source_input_shape": [
+    1,
+    1408,
+    22,
+    22
+  ],
+  "fenet_internal_pad_nchw": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "padded_feature_shape": [
+    1,
+    1408,
+    24,
+    24
+  ],
+  "output_shape": [
+    1,
+    256,
+    12,
+    12
+  ],
+  "nhwc_output_conversion_test": "passed",
+  "nonfinite_output_rejection": "passed",
+  "board_runtime": "pending"
+}
