@@ -78,3 +78,15 @@ RKNN 빌드는 기존1200초, 실행 검사는300초 한도를 유지한다.
 로컬 검증: Python import, 셸 정상/오류/상태137/CPU오류 제어, 테스트 자식 SIGKILL의
 부모 메시지 기록, CPU 샘플 재검증 통과. 정적 ONNX SHA256 동일.
 실제 보드 중단 원인의 재현·해결을 확인한 것은 아니다.
+
+설정 JSON 파싱 실패 복구:
+진단 보강 후 보드 라이브러리 import는 정상이고 configs/bundle_manifest.json을 읽는
+단계에서 JSONDecodeError로 중단된 기록을 받았다. 로컬 원본과 준비한 전체tar의
+manifest는 정상이다. 보드 파일 내용이 달라진 경위는 미확정이다.
+
+  python -u src/repair_bundle_manifest.py --run
+
+이 도구는 정상20k 번들의 기대 해시를 내장하며, 모델/샘플10개를 먼저 모두 검사한다.
+모두 정상이면 기존 비정상 manifest를 백업하고 정상 설정을 복구한 뒤 실행기를 호출한다.
+누락/크기/해시 불일치가 있으면 전체 목록을 출력하고 모델을 건드리지 않은 채 중단한다.
+복구 보고서의 completed는 무결성/설정 확인 완료이며 FENet NPU 성공을 의미하지 않는다.

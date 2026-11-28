@@ -1,0 +1,30 @@
+{
+  "evidence_source": "사용자가 제공한 보드 재실행 로그",
+  "board_log": "board_check_20261129_003507_2223.log",
+  "startup_imports": {
+    "numpy": "1.26.4",
+    "onnx": "1.16.1",
+    "onnxruntime": "1.23.2"
+  },
+  "startup_mem_available_kb": 7280336,
+  "failed_stage": "CPU verification: verify_bundle -> configs/bundle_manifest.json JSON parse",
+  "exception": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "exit_code": 1,
+  "rknn_build_reached": false,
+  "interpretation": "이번 중단의 직접 원인은 설정 JSON 파싱 실패. 파일이 비었는지 다른 내용인지는 보드 파일 검사 필요. OOM/NPU 미지원 증거가 아니며, 이전0바이트 로그 중단과 같은 원인인지도 미확정.",
+  "local_source_manifest": {
+    "bytes": 1936,
+    "sha256": "bb47822f5a6ded575dab40a6c4399cd606631c78335a853ccfbf5106994b8172",
+    "valid_json": true,
+    "prepared_board_archive_manifest_matches": true
+  },
+  "repair_tool_checks": [
+    "empty JSON backup/restore",
+    "healthy manifest preserved",
+    "missing/size mismatch/hash mismatch rejection",
+    "model/sample files unchanged",
+    "runner launch gated by full integrity check",
+    "runner exit code preserved"
+  ],
+  "repair_on_actual_board": "pending"
+}
