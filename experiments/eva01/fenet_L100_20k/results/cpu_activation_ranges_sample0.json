@@ -1,0 +1,689 @@
+{
+  "scope": "Mac ORT FP32 sample0 internal activation ranges only; no RKNN intermediate comparison",
+  "nodes": [
+    {
+      "name": "y",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -34.240478515625,
+      "max": 34.68630599975586,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        352,
+        24,
+        24
+      ],
+      "min": -18.0177001953125,
+      "max": 11.456591606140137,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        2816,
+        24,
+        24
+      ],
+      "min": -345.4176025390625,
+      "max": 337.2974853515625,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": 1.909892036189298e-11,
+      "max": 119313.3203125,
+      "abs_ge_65504": 347
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 190.61248779296875,
+      "max": 1116.927001953125,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Add",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 190.61248779296875,
+      "max": 1116.927001953125,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 13.80624771118164,
+      "max": 33.42045593261719,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -13.8330717086792,
+      "max": 13.173840522766113,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Mul_1",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -0.6511253714561462,
+      "max": 0.5523029565811157,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -5.080733299255371,
+      "max": 6.344268798828125,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        352,
+        24,
+        24
+      ],
+      "min": -10.684365272521973,
+      "max": 8.21816635131836,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        2816,
+        24,
+        24
+      ],
+      "min": -627.59375,
+      "max": 436.8098449707031,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": 1.5829337840500557e-11,
+      "max": 393873.90625,
+      "abs_ge_65504": 1090
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 118.5098648071289,
+      "max": 2368.755615234375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Add",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 118.5098648071289,
+      "max": 2368.755615234375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        24,
+        24
+      ],
+      "min": 10.886223793029785,
+      "max": 48.669864654541016,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -15.75118637084961,
+      "max": 11.06751537322998,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Mul_1",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -0.6899440884590149,
+      "max": 0.6688047647476196,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        1408,
+        24,
+        24
+      ],
+      "min": -15.14332103729248,
+      "max": 13.219891548156738,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/convolution.0/Conv_output_0",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -19.276338577270508,
+      "max": 22.77733612060547,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        128,
+        12,
+        12
+      ],
+      "min": -36.462074279785156,
+      "max": 57.95912170410156,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        1024,
+        12,
+        12
+      ],
+      "min": -1641.979736328125,
+      "max": 1756.90185546875,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": 9.313225746154785e-10,
+      "max": 3086704.25,
+      "abs_ge_65504": 386
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 100.32364654541016,
+      "max": 16067.2021484375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Add",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 100.32364654541016,
+      "max": 16067.2021484375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 10.016169548034668,
+      "max": 126.7564697265625,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -15.751441955566406,
+      "max": 13.89626407623291,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Mul_1",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -0.9188560843467712,
+      "max": 0.7897895574569702,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -3.1052894592285156,
+      "max": 3.6062777042388916,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        128,
+        12,
+        12
+      ],
+      "min": -27.75773811340332,
+      "max": 25.361465454101562,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        1024,
+        12,
+        12
+      ],
+      "min": -1592.805419921875,
+      "max": 1847.9791259765625,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": 5.798597157991026e-10,
+      "max": 3415026.75,
+      "abs_ge_65504": 483
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 30.14690589904785,
+      "max": 18018.955078125,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Add",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 30.14690589904785,
+      "max": 18018.955078125,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 5.490619659423828,
+      "max": 134.2346954345703,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -11.947540283203125,
+      "max": 14.048809051513672,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Mul_1",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -1.2241584062576294,
+      "max": 1.2362067699432373,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -1.5344678163528442,
+      "max": 1.5138306617736816,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/convolution.1/Conv_output_0",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -22.93046760559082,
+      "max": 28.343734741210938,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        64,
+        12,
+        12
+      ],
+      "min": -14.403210639953613,
+      "max": 11.25267219543457,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -347.42742919921875,
+      "max": 237.7156982421875,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": 2.25611529458547e-08,
+      "max": 120705.8203125,
+      "abs_ge_65504": 56
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 4.9519267082214355,
+      "max": 1153.4351806640625,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Add",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 4.9519267082214355,
+      "max": 1153.4351806640625,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 2.225292444229126,
+      "max": 33.96226119995117,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -10.464485168457031,
+      "max": 7.425905704498291,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Mul_1",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -1.0108346939086914,
+      "max": 1.0038853883743286,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -0.8181155920028687,
+      "max": 0.8000108003616333,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/partial_conv3/partial_conv3/Conv_output_0",
+      "shape": [
+        1,
+        64,
+        12,
+        12
+      ],
+      "min": -13.553388595581055,
+      "max": 13.52901840209961,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/ffn1/Conv_output_0",
+      "shape": [
+        1,
+        512,
+        12,
+        12
+      ],
+      "min": -256.6864013671875,
+      "max": 289.8376159667969,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": 2.1674750882993976e-10,
+      "max": 84005.84375,
+      "abs_ge_65504": 14
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 3.3429460525512695,
+      "max": 831.046630859375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Add",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 3.3429460525512695,
+      "max": 831.046630859375,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt",
+      "shape": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "min": 1.8283724784851074,
+      "max": 28.827878952026367,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -8.943496704101562,
+      "max": 10.153768539428711,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Mul_1",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -1.1083145141601562,
+      "max": 1.090106725692749,
+      "abs_ge_65504": 0
+    },
+    {
+      "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/ffn2/Conv_output_0",
+      "shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "min": -0.603369414806366,
+      "max": 0.7650353908538818,
+      "abs_ge_65504": 0
+    }
+  ]
+}

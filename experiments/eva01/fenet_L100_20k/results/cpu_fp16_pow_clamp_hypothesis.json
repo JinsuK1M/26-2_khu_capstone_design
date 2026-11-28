@@ -1,0 +1,20 @@
+{
+  "scope": "Mac CPU diagnostic only: clamp norm square outputs at FP16 max; not an NPU emulator or confirmed hardware cause",
+  "samples": [
+    {
+      "sample": 0,
+      "relative_l2": 0.17818920169187816,
+      "cosine": 0.9875791563016109
+    },
+    {
+      "sample": 1,
+      "relative_l2": 0.17362820059793907,
+      "cosine": 0.9864871057704132
+    },
+    {
+      "sample": 2,
+      "relative_l2": 0.16872699049958517,
+      "cosine": 0.9870962181009542
+    }
+  ]
+}

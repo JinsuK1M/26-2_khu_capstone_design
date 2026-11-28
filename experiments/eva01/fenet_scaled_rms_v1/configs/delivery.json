@@ -1,0 +1,22 @@
+{
+  "archive_bytes": 72433280,
+  "archive_sha256": "0fd69ff14556edc36d1c16637d8bec97f896ae9b5c5687e1c44dc0192357b7c0",
+  "files": {
+    "README.txt": {
+      "bytes": 2237,
+      "sha256": "af5916c76faf565cdff74bde34436c12f6a4102435dcdf943ef0927410ba1791"
+    },
+    "configs/candidate.json": {
+      "bytes": 3456,
+      "sha256": "a461ff21af8556f1a9b6173d2c240be3c87d58cff078aa99940f63255a10c1b6"
+    },
+    "models/fenet_scaled_rms.onnx": {
+      "bytes": 77952156,
+      "sha256": "ea5300c11b205c48548d9b50b22609b3cacd08eff30183eaf13418b20d2ebfbc"
+    },
+    "src/run_board_check.py": {
+      "bytes": 8899,
+      "sha256": "b9243e106e4adabd4f1339570c313478a72d924b28f72c4594103e9d84a27b34"
+    }
+  }
+}

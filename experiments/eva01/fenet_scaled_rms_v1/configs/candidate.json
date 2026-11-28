@@ -1,0 +1,108 @@
+{
+  "version": "scaled_rms_v1",
+  "parent_original_onnx_sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+  "source_fixed_onnx_sha256": "34617e0aa0e57a8e0dd7d88117ee93247c86236c29f23228b2c73f187634de08",
+  "candidate_sha256": "ea5300c11b205c48548d9b50b22609b3cacd08eff30183eaf13418b20d2ebfbc",
+  "candidate_bytes": 77952156,
+  "weights_unchanged": true,
+  "original_initializer_count": 52,
+  "added_scalar_constants": 2,
+  "changes": [
+    {
+      "pow": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+      "scale": 16.0,
+      "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+    }
+  ],
+  "cpu_samples": [
+    {
+      "sample": 0,
+      "vs_torch": {
+        "relative_l2": 3.2212268911661223e-07,
+        "max_abs": 1.33514404296875e-05
+      },
+      "vs_original_fixed": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "scaled_pow_abs_max": [
+        466.0676574707031,
+        1538.5699462890625,
+        12057.4384765625,
+        13339.9482421875,
+        471.5071105957031,
+        328.1478271484375
+      ]
+    },
+    {
+      "sample": 1,
+      "vs_torch": {
+        "relative_l2": 3.1870971069381044e-07,
+        "max_abs": 9.5367431640625e-06
+      },
+      "vs_original_fixed": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "scaled_pow_abs_max": [
+        468.02783203125,
+        1579.6295166015625,
+        15053.67578125,
+        20379.701171875,
+        763.256103515625,
+        546.0670166015625
+      ]
+    },
+    {
+      "sample": 2,
+      "vs_torch": {
+        "relative_l2": 3.147372671295503e-07,
+        "max_abs": 1.1444091796875e-05
+      },
+      "vs_original_fixed": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "scaled_pow_abs_max": [
+        431.9939270019531,
+        1298.4527587890625,
+        15038.7265625,
+        19311.193359375,
+        930.6222534179688,
+        658.4616088867188
+      ]
+    }
+  ],
+  "scope": "Mac ORT CPU equivalence/range check only. RKNN, actual NPU, codec and detection/mAP not validated."
+}
