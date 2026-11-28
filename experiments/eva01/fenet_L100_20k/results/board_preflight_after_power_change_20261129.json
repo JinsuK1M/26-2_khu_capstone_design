@@ -1,0 +1,14 @@
+{
+  "state": "preflight_failed",
+  "source": "Mac-captured user board run",
+  "log": "mac_cpu_check_20261129_011203_21005.log",
+  "board_boot_id": "a81399a0-40cf-4fbc-beb0-4b1c392c2050",
+  "board_report": "runs/bundle_repair_20261129_011205_619118/report.json",
+  "observed": "all 10 bundle files size_mismatch; actual sizes not supplied",
+  "exit_code": 2,
+  "cpu_inference_started": false,
+  "rknn_started": false,
+  "power_change": "user reports changing USB-A-to-C to C-to-C before the run; adapter specifications and root cause unconfirmed",
+  "scope": "파일 무결성 단계 실패 기록. 전원/저장장치 고장이나 모델 호환성 실패를 입증하지 않음.",
+  "new_runner_local_validation": "shell syntax, remote shell syntax, size probe syntax, mocked SCP error stops before SSH, SSH status propagation and Mac log preservation passed; no physical-board re-test yet"
+}
