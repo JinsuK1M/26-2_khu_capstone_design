@@ -1,0 +1,324 @@
+{
+  "state": "completed",
+  "source": "user supplied actual board capture",
+  "board_report": "runs/numeric_20261129_013417_649665/report.json",
+  "mac_log": "mac_scaled_rms_process_20261129_013414_21688.log",
+  "report": {
+    "state": "completed",
+    "scope": "RMS 동치 배율 조정 후보의 CPU 비교/기존 RKNN 입력 배치 비교/새 RKNN 실행. 코덱, 전체 검출, mAP, 정식 속도 벤치마크 아님.",
+    "npu_core": "NPU_CORE_0",
+    "stage": "새 후보 CORE0 실행: 명시적 NHWC 입력, 워밍업3회, 샘플별5회",
+    "candidate": {
+      "version": "scaled_rms_v1",
+      "parent_original_onnx_sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+      "source_fixed_onnx_sha256": "34617e0aa0e57a8e0dd7d88117ee93247c86236c29f23228b2c73f187634de08",
+      "candidate_sha256": "ea5300c11b205c48548d9b50b22609b3cacd08eff30183eaf13418b20d2ebfbc",
+      "candidate_bytes": 77952156,
+      "weights_unchanged": true,
+      "original_initializer_count": 52,
+      "added_scalar_constants": 2,
+      "changes": [
+        {
+          "pow": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        },
+        {
+          "pow": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        },
+        {
+          "pow": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        },
+        {
+          "pow": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        },
+        {
+          "pow": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        },
+        {
+          "pow": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+          "mean": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+          "scale": 16.0,
+          "formula": "mean((x/16)^2)*256 = mean(x^2); original numerator and epsilon unchanged"
+        }
+      ],
+      "cpu_samples": [
+        {
+          "sample": 0,
+          "vs_torch": {
+            "relative_l2": 3.2212268911661223e-07,
+            "max_abs": 1.33514404296875e-05
+          },
+          "vs_original_fixed": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "scaled_pow_abs_max": [
+            466.0676574707031,
+            1538.5699462890625,
+            12057.4384765625,
+            13339.9482421875,
+            471.5071105957031,
+            328.1478271484375
+          ]
+        },
+        {
+          "sample": 1,
+          "vs_torch": {
+            "relative_l2": 3.1870971069381044e-07,
+            "max_abs": 9.5367431640625e-06
+          },
+          "vs_original_fixed": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "scaled_pow_abs_max": [
+            468.02783203125,
+            1579.6295166015625,
+            15053.67578125,
+            20379.701171875,
+            763.256103515625,
+            546.0670166015625
+          ]
+        },
+        {
+          "sample": 2,
+          "vs_torch": {
+            "relative_l2": 3.147372671295503e-07,
+            "max_abs": 1.1444091796875e-05
+          },
+          "vs_original_fixed": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "scaled_pow_abs_max": [
+            431.9939270019531,
+            1298.4527587890625,
+            15038.7265625,
+            19311.193359375,
+            930.6222534179688,
+            658.4616088867188
+          ]
+        }
+      ],
+      "scope": "Mac ORT CPU equivalence/range check only. RKNN, actual NPU, codec and detection/mAP not validated."
+    },
+    "board_fixed_onnx_sha256": "de3f3e35a89bdf3998ca158b92c007d096d0d5431d93fd01ff4943d7e4055ba2",
+    "extra_input_sha256": "b395b6a814f32339c32e8a9205b26d7f8fdb2cbb68aaabc923d0918bf91744af",
+    "cpu_checks": [
+      {
+        "sample": 0,
+        "candidate_vs_torch": {
+          "max_abs": 1.33514404296875e-05,
+          "mean_abs": 8.193003743094273e-07,
+          "relative_l2": 3.2212268911661223e-07,
+          "cosine": 0.9999999999999388
+        },
+        "candidate_vs_board_fixed": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0000000000000002
+        }
+      },
+      {
+        "sample": 1,
+        "candidate_vs_torch": {
+          "max_abs": 9.5367431640625e-06,
+          "mean_abs": 8.008544463145029e-07,
+          "relative_l2": 3.1870971069381044e-07,
+          "cosine": 0.9999999999999278
+        },
+        "candidate_vs_board_fixed": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 0.9999999999999999
+        }
+      },
+      {
+        "sample": 2,
+        "candidate_vs_torch": {
+          "max_abs": 1.1444091796875e-05,
+          "mean_abs": 8.5596107918145e-07,
+          "relative_l2": 3.147372671295503e-07,
+          "cosine": 0.9999999999999366
+        },
+        "candidate_vs_board_fixed": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        }
+      },
+      {
+        "sample": "saved_board_feature",
+        "candidate_vs_board_fixed": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "relative_l2": 0.0,
+          "cosine": 1.0
+        }
+      }
+    ],
+    "baseline_rknn_sha256": "c9accaff491e386d75614b275fc40c7c6c0d6af0cd4fdb542862a7087ae53a36",
+    "baseline_layout_checks": {
+      "nchw": {
+        "vs_torch": {
+          "max_abs": 6.813262939453125,
+          "mean_abs": 0.3897405209836207,
+          "relative_l2": 0.1781245859601128,
+          "cosine": 0.9875874989986916
+        },
+        "diagnostic_call_with_validation_ms": 56.53562499992404
+      },
+      "nhwc": {
+        "vs_torch": {
+          "max_abs": 6.813262939453125,
+          "mean_abs": 0.3897405209836207,
+          "relative_l2": 0.1781245859601128,
+          "cosine": 0.9875874989986916
+        },
+        "diagnostic_call_with_validation_ms": 45.89518299985684
+      }
+    },
+    "baseline_nhwc_vs_nchw": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "relative_l2": 0.0,
+      "cosine": 0.9999999999999999
+    },
+    "build_seconds": 5.1404810829999406,
+    "build_process": "separate Python process; no RKNNLite import in builder",
+    "candidate_rknn_file": "runs/numeric_20261129_013417_649665/fenet_scaled_rms_fp.rknn",
+    "candidate_rknn_sha256": "942670e34c2ff78fa64c62d9f8c06d9a1a4250efcbb9caf3343ccb0544f54dac",
+    "samples": [
+      {
+        "sample": "sample_0",
+        "comparison": {
+          "max_abs": 0.036739349365234375,
+          "mean_abs": 0.0013830379106856386,
+          "relative_l2": 0.0006194377565294109,
+          "cosine": 0.9999998083026598
+        },
+        "vs_candidate_cpu": {
+          "max_abs": 0.036739349365234375,
+          "mean_abs": 0.0013830205233750842,
+          "relative_l2": 0.0006194346546139083,
+          "cosine": 0.9999998083040954
+        },
+        "provisional_numeric_screen_pass": true,
+        "npu_api_ms": {
+          "samples": [
+            46.60421700009465,
+            46.34230400006345,
+            46.31809600004999,
+            46.26938800015523,
+            46.230014000002484
+          ],
+          "median": 46.31809600004999,
+          "p95": 46.55183440008841
+        }
+      },
+      {
+        "sample": "sample_1",
+        "comparison": {
+          "max_abs": 0.030977249145507812,
+          "mean_abs": 0.0013484858856341751,
+          "relative_l2": 0.0006245002405465913,
+          "cosine": 0.9999998059985558
+        },
+        "vs_candidate_cpu": {
+          "max_abs": 0.030981063842773438,
+          "mean_abs": 0.0013484802501011967,
+          "relative_l2": 0.0006244917086031095,
+          "cosine": 0.99999980600332
+        },
+        "provisional_numeric_screen_pass": true,
+        "npu_api_ms": {
+          "samples": [
+            46.60859199998413,
+            46.34347000001071,
+            46.25451300012173,
+            46.17168100003255,
+            46.18538899990199
+          ],
+          "median": 46.25451300012173,
+          "p95": 46.555567599989445
+        }
+      },
+      {
+        "sample": "sample_2",
+        "comparison": {
+          "max_abs": 0.03325080871582031,
+          "mean_abs": 0.0014368625091540097,
+          "relative_l2": 0.000609898715878161,
+          "cosine": 0.9999998151429338
+        },
+        "vs_candidate_cpu": {
+          "max_abs": 0.03325080871582031,
+          "mean_abs": 0.0014368487836021737,
+          "relative_l2": 0.0006098958607992136,
+          "cosine": 0.9999998151438622
+        },
+        "provisional_numeric_screen_pass": true,
+        "npu_api_ms": {
+          "samples": [
+            46.56542500015348,
+            46.29884599989964,
+            46.27813799993419,
+            46.19122300005074,
+            46.755882000070415
+          ],
+          "median": 46.29884599989964,
+          "p95": 46.71779060008703
+        }
+      },
+      {
+        "sample": "saved_board_feature",
+        "comparison": {
+          "max_abs": 0.04743194580078125,
+          "mean_abs": 0.001445371221882029,
+          "relative_l2": 0.0005997523980969445,
+          "cosine": 0.9999998206602798
+        },
+        "vs_candidate_cpu": {
+          "max_abs": 0.04743194580078125,
+          "mean_abs": 0.001445371221882029,
+          "relative_l2": 0.0005997523980969445,
+          "cosine": 0.9999998206602798
+        },
+        "provisional_numeric_screen_pass": true,
+        "npu_api_ms": {
+          "samples": [
+            55.86917799996627,
+            46.30992900001729,
+            46.18597200010299,
+            46.19122299982337,
+            46.21980599995368
+          ],
+          "median": 46.21980599995368,
+          "p95": 53.95732819997647
+        }
+      }
+    ],
+    "execution_completed": true,
+    "provisional_numeric_screen_pass": true,
+    "note": "허용오차는 기존과 동일(relativeL2<=0.02,cosine>=0.999). 특징 수치 검사이며 코덱/탐지/mAP 검증은 아님."
+  },
+  "scope": "2만 장 학습 FENet 후보의 실제 RKNN 실행 및 네 가지 입력 특징 수치 검사 통과. 앞4블록과 연속 호출, 코덱, DRNet, 최종 탐지, mAP 검증은 아직 아님.",
+  "timing_note": "후보 시간은 명시적 NHWC 입력의 FENet API 호출이다. 기존 약56ms는 NCHW 자동 변환 포함이며 속도 차이를 RMS 수정 효과로 단정하지 않는다."
+}
