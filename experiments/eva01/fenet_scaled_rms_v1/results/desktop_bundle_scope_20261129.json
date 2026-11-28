@@ -1,0 +1,53 @@
+{
+  "state": "inspected_read_only",
+  "bundle": "/Users/jinsukim/Desktop/bundle_fenet_L100_20k",
+  "files": [
+    {
+      "file": "coco500_ids.txt",
+      "bytes": 3404
+    },
+    {
+      "file": "fenet_eva_k4.onnx",
+      "bytes": 77975234
+    },
+    {
+      "file": "samples/input_0.npy",
+      "bytes": 2726016
+    },
+    {
+      "file": "samples/input_1.npy",
+      "bytes": 2726016
+    },
+    {
+      "file": "samples/input_2.npy",
+      "bytes": 2726016
+    },
+    {
+      "file": "samples/output_torch_0.npy",
+      "bytes": 147584
+    },
+    {
+      "file": "samples/output_torch_1.npy",
+      "bytes": 147584
+    },
+    {
+      "file": "samples/output_torch_2.npy",
+      "bytes": 147584
+    },
+    {
+      "file": "spec.json",
+      "bytes": 1471
+    },
+    {
+      "file": "verify_onnx.py",
+      "bytes": 2486
+    }
+  ],
+  "fenet_sha256": "e8ac1c4f9efa2051f2202784abe16d5d2ccc4eadc9402562133f62ea1bfa11cd",
+  "drnet_present": false,
+  "executable_quantize_hm_encode_present": false,
+  "after_fenet_description": "spec.json describes 10-bit quantization, 192x192 tiling and HM intra; referenced fcm_l37.py is not included",
+  "other_desktop_fcm_source": "Edge_System/fcm.py defines Layer4 64-channel and Layer6 128-channel squeeze/expand networks, not an EVA 1408-channel module",
+  "owner_split": "Board owner needs the matching quantize/tiling/HM encoder implementation and metadata contract. Server owner needs the corresponding DRNet and decode/dequantize implementation.",
+  "scope": "압축파일 목록 및 소스/설정 읽기 확인. Desktop 원본 파일 수정 또는 코드 실행 없음."
+}

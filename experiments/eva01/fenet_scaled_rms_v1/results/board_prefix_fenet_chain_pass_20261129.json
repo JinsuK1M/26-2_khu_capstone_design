@@ -1,0 +1,124 @@
+{
+  "state": "completed",
+  "source": "user supplied actual board capture",
+  "board_report": "runs/prefix_fenet_chain_20261129_013926_302237/report.json",
+  "mac_log": "mac_prefix_fenet_20261129_013924_21845.log",
+  "report": {
+    "state": "completed",
+    "scope": "검증된 고정 사진의 정규화 입력 버퍼 → 실제 보드 EVA 앞4블록 → 특징 검사/배치 변환 → FENet 출력. 파일읽기/이미지 전처리/초기화/워밍업/최종 출력 검사/저장 제외. 코덱·서버·카메라·탐지·mAP·정식 지연 비교 아님.",
+    "warmup": 3,
+    "measured_calls": 5,
+    "npu_core": "NPU_CORE_0",
+    "source_script_sha256_from_mac": "c14205e789276565768b2f9e90cbebd0e0b1feb5776f00715d06123c26cf73f5",
+    "stage": "연속 실행 출력과 CPU 기준 비교",
+    "prefix_rknn_sha256": "b6d833638fe9e99e54b1fa8dd5fa13cb611c8216ae50965c8e27b302e531ebb6",
+    "fenet_rknn_sha256": "942670e34c2ff78fa64c62d9f8c06d9a1a4250efcbb9caf3343ccb0544f54dac",
+    "input_sha256": "d052cb1daf3bc3cbf18dabbd846598aad36a798797728702692413e591a3b24d",
+    "preprocessing_record": {
+      "color": "RGB",
+      "verification_resize": [
+        336,
+        336
+      ],
+      "resize": "OpenCV INTER_LINEAR direct resize for this probe",
+      "range_before_normalization": "0..255",
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "padding": "after normalization: bottom16/right16 value0",
+      "source_input_hw": [
+        336,
+        336
+      ],
+      "canvas_hw": [
+        352,
+        352
+      ]
+    },
+    "execution_completed": true,
+    "provisional_component_numeric_screen_pass": true,
+    "prefix_vs_cpu": {
+      "relative_l2": 0.008430683185274844,
+      "cosine": 0.9999644687284173,
+      "max_abs": 0.11243724822998047
+    },
+    "fenet_on_same_npu_feature_vs_original_cpu": {
+      "relative_l2": 0.0005997577332945491,
+      "cosine": 0.9999998206575796,
+      "max_abs": 0.04743194580078125
+    },
+    "whole_prefix_fenet_vs_cpu": {
+      "relative_l2": 0.006481311995446085,
+      "cosine": 0.9999800461827192,
+      "max_abs": 0.2962837219238281
+    },
+    "whole_chain_error_note": "CPU prefix 기준 → 원본 CPU FENet 대비 누적 차이. 탐지/mAP 판정 또는 정답 라벨 오차가 아님.",
+    "measured": {
+      "prefix_api_ms": {
+        "median": 1427.2457170000052,
+        "p95": 1439.1364796000744
+      },
+      "feature_validation_and_pack_ms": {
+        "median": 2.3429299999406794,
+        "p95": 2.39618719997452
+      },
+      "fenet_api_ms": {
+        "median": 46.48088699991604,
+        "p95": 46.56045259998791
+      },
+      "chain_ms": {
+        "median": 1476.0718669999733,
+        "p95": 1487.9758716001106
+      }
+    },
+    "per_call": [
+      {
+        "prefix_api_ms": 1425.7626070000242,
+        "feature_validation_and_pack_ms": 2.336804999913511,
+        "fenet_api_ms": 46.48088699991604,
+        "chain_ms": 1474.5802989998538
+      },
+      {
+        "prefix_api_ms": 1427.2457170000052,
+        "feature_validation_and_pack_ms": 2.3242629999913333,
+        "fenet_api_ms": 46.501886999976705,
+        "chain_ms": 1476.0718669999733
+      },
+      {
+        "prefix_api_ms": 1427.8640460001952,
+        "feature_validation_and_pack_ms": 2.3429299999406794,
+        "fenet_api_ms": 46.57509399999071,
+        "chain_ms": 1476.7820700001266
+      },
+      {
+        "prefix_api_ms": 1422.0220380000228,
+        "feature_validation_and_pack_ms": 2.3513880000791687,
+        "fenet_api_ms": 46.35022200000094,
+        "chain_ms": 1470.723648000103
+      },
+      {
+        "prefix_api_ms": 1441.9545880000442,
+        "feature_validation_and_pack_ms": 2.4073869999483577,
+        "fenet_api_ms": 46.412347000114096,
+        "chain_ms": 1490.7743220001066
+      }
+    ],
+    "output_shape": [
+      1,
+      256,
+      12,
+      12
+    ],
+    "output_dtype": "float32",
+    "latent_float32_bytes": 147456,
+    "latent_bytes_note": "압축 전 FENet 출력 원시 바이트. 양자화/HM/전송량이 아님."
+  },
+  "scope": "실제 보드 k4→FENet 연속 호출 및 고정 입력 특징 수치 검사 통과. 양자화/코덱/서버/최종 탐지/mAP 제외."
+}

@@ -74,3 +74,23 @@ prefix 오차, 같은 NPU prefix 특징의 FENet 단독 오차, CPU prefix→CPU
 입력 파일읽기/이미지 전처리/카메라/코덱/서버/최종 탐지/mAP는 포함하지 않는다.
 모의 모델로 제어 흐름/배치 변환/수치 실패/SSH 전달과 Mac 로그를 확인했다.
 실제 두 모델의 연속 실행은 사용자 실행 이후 확인해야 한다.
+
+
+2026-11-29 01:39 실제 k4→FENet 연속 호출 통과:
+정규화 입력 버퍼 기준, 워밍업3회 후5회. k4 API 중앙값1427.25ms,
+특징 검사/배치 변환2.34ms, FENet API46.48ms, 실제 연속 구간1476.07ms.
+prefix 상대L2 0.00843068, 같은 NPU 특징의 FENet 단독0.000599758,
+CPU prefix→원본 CPU FENet 대비 누적0.00648131. 서로 다른 기준의 오차를 합산하지 않는다.
+출력(1,256,12,12) float32는147456바이트이며 코덱 비트스트림 크기가 아니다.
+전처리/파일읽기/초기화/양자화/코덱/네트워크/서버/최종 탐지/mAP는 제외한다.
+기록: results/board_prefix_fenet_chain_pass_20261129.json.
+
+Desktop 전달 번들 읽기 확인:
+bundle_fenet_L100_20k 및 ZIP에는 FENet ONNX, 입출력 샘플, 검증 스크립트,
+spec.json, COCO500 목록만 있다. DRNet과 실행 가능한 quantize/hm_encode는 없다.
+spec.json에 10비트/192x192/HM 설명과 fcm_l37.py 참조만 있다.
+Edge_System/fcm.py는 64/128채널용 다른 모델이며 EVA용으로 대체하지 않는다.
+원본 Desktop 파일은 수정/실행하지 않았다. 해당 검사 기록은 results/desktop_bundle_scope_20261129.json.
+서버 담당자는 같은20k 가중치의 DRNet/복원 코드가 필요하다.
+보드 담당자는 해당 학습/평가 경로와 일치하는 양자화/타일 순서/HM 옵션/메타데이터 구현을 받아야 한다.
+기존 YOLOX 코드는 참고할 수 있으나 EVA 서버와의 동일 규격을 아직 확인하지 않았다.
