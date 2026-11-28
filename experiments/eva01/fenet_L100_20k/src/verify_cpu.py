@@ -4,9 +4,14 @@ import argparse
 from collections import Counter
 import gc
 import json
+import sys
 
+print("[CPU 검사] Python 진입:",sys.version.split()[0],flush=True)
+print("[CPU 검사] onnx import 시작",flush=True)
 import onnx
+print("[CPU 검사] onnx import 완료, onnxruntime import 시작",flush=True)
 import onnxruntime as ort
+print("[CPU 검사] onnxruntime import 완료",flush=True)
 
 from common import ROOT, BUNDLE, INPUT, OUTPUT, ORIGINAL_SHA, verify_bundle, load_sample, metrics, sha, write_json
 
@@ -39,9 +44,11 @@ def check_graph(path):
     return dict(nodes=len(model.graph.node), ops=dict(Counter(n.op_type for n in model.graph.node)), domains=domains)
 
 
-def compare(session):
+def compare(session, progress=None, label=""):
     values, checks = [], []
     for index in range(3):
+        if progress is not None:
+            progress(f"{label} 샘플{index} CPU 추론 시작")
         x, reference = load_sample(index)
         y = session.run(["y"], {"features": x})[0]
         result = metrics(y, reference)
@@ -49,6 +56,7 @@ def compare(session):
             raise RuntimeError("ONNX CPU 대 원래 PyTorch CPU 상대L2 불일치: " + str(result))
         checks.append(dict(sample=index, shape=list(y.shape), dtype=str(y.dtype), **result))
         values.append(y)
+        print(f"[CPU 검사] {label} 샘플{index} 완료: 상대L2={result['relative_l2']:.3e}",flush=True)
     return values, checks
 
 
@@ -59,30 +67,38 @@ def main():
     folder = ROOT / "runs" / ("cpu_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
     folder.mkdir(parents=True)
     report = dict(state="running", scope="원본 및 정적 ONNX CPU 수치 검사. 실제 보드/FENet NPU/코덱/DRNet/전체 검출/mAP 검증 아님.", onnxruntime=ort.__version__)
+    def stage(message):
+        report["stage"]=message
+        write_json(folder/"report.json",report)
+        print("[CPU 검사]",message,flush=True)
+    stage("번들 해시·샘플·COCO 목록 검사 시작")
     try:
         checked = verify_bundle()
         report["bundle_checks"] = dict(onnx_sha256=ORIGINAL_SHA, ids_sha256=checked["ids_sha256"], full_coco500_comparison=checked["full_coco500_comparison"])
         original = BUNDLE / "fenet_eva_k4.onnx"
+        stage("원본 ONNX 그래프 검사 시작")
         report["original_graph"] = check_graph(original)
-        print("원본 ONNX CPU 샘플3개 비교", flush=True)
+        stage("원본 ONNX Runtime CPU 세션 생성 시작")
         session = ort.InferenceSession(str(original), sess_options=options(ort.GraphOptimizationLevel.ORT_DISABLE_ALL), providers=["CPUExecutionProvider"])
-        values, report["original_vs_torch"] = compare(session)
+        values, report["original_vs_torch"] = compare(session,stage,"원본")
         del session
         gc.collect()
         if args.prepare_fixed:
             (ROOT / "models").mkdir(exist_ok=True)
             fixed = ROOT / "models/fenet_eva_k4_fixed.onnx"
             if not fixed.exists():
+                stage("정적 상수 접기 후보 생성 시작")
                 opts = options(ort.GraphOptimizationLevel.ORT_ENABLE_BASIC)
                 opts.optimized_model_filepath = str(fixed)
                 session = ort.InferenceSession(str(original), sess_options=opts, providers=["CPUExecutionProvider"])
                 session.run(["y"], {"features":load_sample(0)[0]})
                 del session
                 gc.collect()
+            stage("정적 ONNX 그래프 검사 시작")
             report["fixed_graph"] = check_graph(fixed)
-            print("정적 ONNX CPU 샘플3개 비교", flush=True)
+            stage("정적 ONNX Runtime CPU 세션 생성 시작")
             session = ort.InferenceSession(str(fixed), sess_options=options(ort.GraphOptimizationLevel.ORT_DISABLE_ALL), providers=["CPUExecutionProvider"])
-            changed, report["fixed_vs_torch"] = compare(session)
+            changed, report["fixed_vs_torch"] = compare(session,stage,"정적")
             report["fixed_vs_original"] = [dict(sample=i, **metrics(b,a)) for i,(a,b) in enumerate(zip(values,changed))]
             if any(row["relative_l2"]>1e-5 for row in report["fixed_vs_original"]):
                 raise RuntimeError("정적화 전후 출력 차이가 큽니다.")
@@ -92,7 +108,7 @@ def main():
                       onnxruntime=ort.__version__, cpu_samples_passed=3, fixed_vs_torch=report["fixed_vs_torch"], fixed_vs_original=report["fixed_vs_original"])
             write_json(ROOT / "configs/fixed_model.json",meta)
             report["fixed_model"] = meta
-        report["state"] = "completed"
+        report.update(state="completed",stage="CPU verification completed")
     except BaseException as error:
         report.update(state="failed",error=repr(error))
         raise

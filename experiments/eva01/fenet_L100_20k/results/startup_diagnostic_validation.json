@@ -1,0 +1,14 @@
+{
+  "scope": "진단 로깅 보강의 로컬 검사. 실제 보드 종료 원인 재현 또는 해결 확인 아님.",
+  "shell_syntax": "passed",
+  "shell_success_exit_0_log": "passed",
+  "shell_import_failure_exit_42_log": "passed",
+  "shell_cpu_failure_exit_43_log": "passed",
+  "shell_simulated_137_log": "passed",
+  "temporary_child_sigkill_parent_message_and_137_log": "passed",
+  "local_python_imports": "passed: numpy1.26.4, onnx1.16.1, onnxruntime1.23.2",
+  "cpu_reference_recheck": "passed: 3 samples, original and fixed",
+  "fixed_onnx_sha256_unchanged": "34617e0aa0e57a8e0dd7d88117ee93247c86236c29f23228b2c73f187634de08",
+  "linux_time_timeout_wrapper_test": "not performed on Mac; shell control tests used a temporary fixture runner",
+  "board_runtime": "pending rerun"
+}

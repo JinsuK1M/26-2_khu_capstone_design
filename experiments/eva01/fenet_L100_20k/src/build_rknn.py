@@ -21,23 +21,32 @@ def main():
     folder.mkdir(parents=True)
     report = dict(state="running", variant=args.variant, scope="FCM FENet RKNN 변환만. 보드 실행/양자화/HM/DRNet/최종 탐지/mAP 아님.")
     engine = None
+    def stage(message):
+        report["stage"]=message
+        write_json(folder/"report.json",report)
+        print("[RKNN 빌드]",message,flush=True)
+    stage("번들·소스 검사 시작")
     try:
         checked = verify_bundle()
         source, source_hash = select_onnx(args.variant)
         report.update(onnx_sha256=source_hash, parent_onnx_sha256=ORIGINAL_SHA,
                       fenet_weight_sha256=checked["spec"]["weights"]["sha256"], full_coco500_comparison=checked["full_coco500_comparison"])
+        stage("rknn.api import 시작")
         from rknn.api import RKNN
+        stage("RKNN 객체 생성 시작")
         engine = RKNN(verbose=True)
-        print("특징 입력: 재정규화 없이 RK3588 변환. INT8 미사용", flush=True)
+        stage("특징 입력: 재정규화 없이 RK3588 설정. INT8 미사용")
         require_ok(engine.config(target_platform="rk3588"), "config")
+        stage("load_onnx 시작")
         require_ok(engine.load_onnx(model=str(source)), "load_onnx")
-        print("FENet RKNN 빌드 시작:", args.variant, flush=True)
+        stage("FENet RKNN 빌드 시작: "+args.variant)
         tick = perf_counter()
         require_ok(engine.build(do_quantization=False), "build")
         report["build_seconds"] = perf_counter() - tick
         target = folder / ("fenet_" + args.variant + "_fp.rknn")
+        stage("RKNN export 시작")
         require_ok(engine.export_rknn(str(target)), "export_rknn")
-        report.update(state="completed", rknn_file=str(target.relative_to(ROOT)), rknn_sha256=sha(target), rknn_bytes=target.stat().st_size,
+        report.update(state="completed", stage="RKNN build completed",rknn_file=str(target.relative_to(ROOT)), rknn_sha256=sha(target), rknn_bytes=target.stat().st_size,
                       build_mode="do_quantization=False; 실제 정밀도/CPU·NPU 실행 배치는 컴파일 로그 및 실측 확인 필요")
         write_json(ROOT / "configs" / ("build_result_" + args.variant + ".json"), report)
     except BaseException as error:

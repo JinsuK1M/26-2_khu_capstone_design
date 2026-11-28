@@ -1,0 +1,14 @@
+{
+  "evidence_source": "사용자가 공유한 보드 ps/ls/find 출력",
+  "log_name": "board_check_20261129_000108.log",
+  "log_bytes": 0,
+  "checker_processes_found": false,
+  "report_json_files_found": false,
+  "observed_python_processes": [
+    "networkd-dispatcher",
+    "unattended-upgrade-shutdown"
+  ],
+  "root_cause": "unknown",
+  "interpretation": "검사 작업은 실행 중이 아님. 어느 단계에서 중단됐는지 기존 출력만으로 확인 불가. OOM 또는 FENet/NPU 호환성 실패를 입증하지 않음.",
+  "change": "초기 import·단계·부모 셸 stderr·종료 코드와 메모리 계측 보강 후 재실행"
+}

@@ -121,3 +121,8 @@ FCM 담당자의2만 장 L100·22epoch 가중치를 별도 [fenet_L100_20k](fene
 원본 ONNX는 로컬 CPU에서3개 샘플이 PyTorch 기준과 상대L2 약3.0e-7로 일치했다. ONNX Runtime BASIC 상수 접기/최적화 후보는283노드에서100노드로 줄고 Shape/Gather/Cast/Mod가 제거됐다. 정적 후보 대 PyTorch CPU 상대L2는 약3.1~3.2e-7이며 표준 ONNX 연산만 포함한다. [CPU 검사 결과](fenet_L100_20k/results/mac_cpu_validation.json)에 원본/정적 후보 비교를 구분했다. 실제 보드 변환·실행·코덱·DRNet·탐지 정확도는 아직 확인하지 않았다.
 
 받은 컨테이너는 ZIP이므로 팀원 안내의 원본 tar.gz 전체 해시는 검증하지 못했다. ZIP 내부와 풀린 파일의 일치 및 파일별 해시는 [번들 manifest](fenet_L100_20k/configs/bundle_manifest.json)에 기록했다. Git에는 코드·설정·검증 JSON만 올리고 팀원 ONNX/샘플 및 파생 모델은 별도 전달한다. 본 학습 최종본은 새로운 해시와 CPU 샘플을 받아 별도 버전으로 검사해야 한다.
+
+
+### 보드 초기 중단 진단 보강
+
+사용자 보고에서 FENet 검사 로그가0바이트이고 검사 프로세스/report.json이 없었다. 따라서 진행 중인 변환을 기다리는 상태가 아니며, 중단 원인은 아직 미확정이다. 이를 모델 미지원이나 OOM 증거로 해석하지 않는다. [관측 기록](fenet_L100_20k/results/board_empty_log_20261129.json)을 보존했다. 실행기에 초기 import 추적, 단계별 report, 부모 셸 메시지와 종료 코드, 메모리 계측·faulthandler를 추가했다. [로컬 로깅 검사](fenet_L100_20k/results/startup_diagnostic_validation.json)에서는 정상/오류/종료코드137 및 테스트 자식 SIGKILL 기록을 확인했다. 이는 실제 보드 원인 재현이 아니며 진단 패치 재실행이 필요하다. 모델·샘플·텐서 계산 및 허용오차는 변경하지 않았다.

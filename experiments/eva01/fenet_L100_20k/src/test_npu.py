@@ -37,6 +37,11 @@ def main():
                   npu_core="NPU_CORE_0",input_data_format="nchw",warmup=3,measured_calls_per_sample=5,
                   saved_board_feature_check="included" if args.feature else "not_included")
     engine = None
+    def stage(message):
+        report["stage"]=message
+        write_json(folder/"report.json",report)
+        print("[보드 실행]",message,flush=True)
+    stage("번들·변환 모델·입력 검사 시작")
     try:
         checked = verify_bundle()
         report["full_coco500_comparison"] = checked["full_coco500_comparison"]
@@ -52,6 +57,7 @@ def main():
             x,y = load_sample(index)
             cases.append(("sample_"+str(index),x,y,"bundle PyTorch CPU"))
         if args.feature:
+            stage("저장된 EVA 보드 특징의 CPU 기준 생성 시작")
             path = args.feature.expanduser().resolve()
             feature = np.load(path,allow_pickle=False)
             if feature.shape != INPUT or feature.dtype != np.float32 or not np.isfinite(feature).all():
@@ -65,16 +71,23 @@ def main():
             cases.append(("saved_board_feature",np.ascontiguousarray(feature),reference,"same saved board feature -> FENet ONNX CPU"))
             report["extra_input_sha256"] = sha(path)
             del session
+        stage("RKNNLite import 시작")
         from rknnlite.api import RKNNLite
         engine=RKNNLite()
-        if engine.load_rknn(str(model)) != 0 or engine.init_runtime(core_mask=RKNNLite.NPU_CORE_0) != 0:
-            raise RuntimeError("RKNN 로딩 또는 CORE0 초기화 실패")
-        for _ in range(3):
+        stage("RKNN 모델 로딩 시작")
+        if engine.load_rknn(str(model)) != 0:
+            raise RuntimeError("RKNN 로딩 실패")
+        stage("CORE0 초기화 시작")
+        if engine.init_runtime(core_mask=RKNNLite.NPU_CORE_0) != 0:
+            raise RuntimeError("CORE0 초기화 실패")
+        for warmup_index in range(3):
+            stage(f"워밍업 {warmup_index+1}/3 시작")
             normalize_output(engine.inference(inputs=[cases[0][1]],data_format="nchw"))
         results=[]
         for name,x,reference,boundary in cases:
             durations=[]
             for index in range(5):
+                stage(f"{name} 측정 {index+1}/5 시작")
                 tick=perf_counter()
                 outputs=engine.inference(inputs=[x],data_format="nchw")
                 elapsed=(perf_counter()-tick)*1000
@@ -94,6 +107,7 @@ def main():
             write_json(folder/"report.json",report)
         success=all(row["provisional_numeric_screen_pass"] for row in results)
         report.update(state="completed" if success else "needs_review",execution_completed=True,
+                      stage="RKNN runtime completed",
                       provisional_numeric_screen_pass=success,
                       numeric_screen_note="relativeL2<=0.02/cosine>=0.999는 잠정 특징 수치 점검. 코덱 이후 복원 품질이나 탐지 mAP 합격을 의미하지 않음.")
     except BaseException as error:
