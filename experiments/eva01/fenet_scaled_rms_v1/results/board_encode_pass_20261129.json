@@ -1,0 +1,239 @@
+{
+  "state": "completed",
+  "source": "user supplied actual board continuous encode capture",
+  "board_report": "runs/board_encode_20261129_015932_330399/report.json",
+  "report": {
+    "state": "completed",
+    "scope": "고정 사진의 정규화 입력 버퍼 → 실제 k4 → FENet → 특징 검사/통계/양자화/192x192 타일 → 파일 I/O/HM 프로세스 → 비트스트림과 복원 통계 준비까지 실제 연속 시간. 파일읽기/이미지 전처리/초기화/워밍업/로그·결과저장/추가 복호화 제외. 카메라/네트워크/서버/DRNet/탐지/mAP/정식 성능 비교 아님.",
+    "qp": 20,
+    "warmup": 3,
+    "measured_calls": 5,
+    "compatibility_with_teammate_eva_path": "not_yet_confirmed",
+    "source_script_sha256_from_mac": "788d4ab82e357803662aa2294517cfd442f34178fb7cf32a0e71b814e9cdb63c",
+    "stage": "마지막 비트스트림만 복호화하여 검증 (위 시간에 포함하지 않음)",
+    "prefix_rknn_sha256": "b6d833638fe9e99e54b1fa8dd5fa13cb611c8216ae50965c8e27b302e531ebb6",
+    "fenet_rknn_sha256": "942670e34c2ff78fa64c62d9f8c06d9a1a4250efcbb9caf3343ccb0544f54dac",
+    "input_sha256": "d052cb1daf3bc3cbf18dabbd846598aad36a798797728702692413e591a3b24d",
+    "preprocessing_record": {
+      "color": "RGB",
+      "verification_resize": [
+        336,
+        336
+      ],
+      "resize": "OpenCV INTER_LINEAR direct resize for this probe",
+      "range_before_normalization": "0..255",
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "padding": "after normalization: bottom16/right16 value0",
+      "source_input_hw": [
+        336,
+        336
+      ],
+      "canvas_hw": [
+        352,
+        352
+      ]
+    },
+    "quantizer_source_sha256": "9460670f9c476b12bf082751c1e743f2eea997a3eaf45af67b2db8ed9704083c",
+    "hm_config_sha256": "47fd69a48c0c3b69d5ea9ab28ddb755e384e17311b63512ca3ce844af5195e98",
+    "hm_encoder_sha256": "e66c479a4fdeae2c5bf82b177cdd6d2781107e8d550ce2805edb96a61caf714f",
+    "encoder_command": [
+      "/home/youngcc/yolox_project/fcm_l37/fcm_bundle/hm/bin/TAppEncoderStatic",
+      "-c",
+      "/home/youngcc/yolox_project/fcm_l37/fcm_bundle/hm/cfg/encoder_intra_main_rext.cfg",
+      "--Level=6.2",
+      "--InputBitDepth=10",
+      "--InternalBitDepth=10",
+      "--InputChromaFormat=400",
+      "--ConformanceWindowMode=1",
+      "--IntraPeriod=1",
+      "--GOPSize=1",
+      "-i",
+      "/home/youngcc/yolox_project/experiments/eva01_fenet_scaled_rms_v1/runs/board_encode_20261129_015932_330399/input10.yuv",
+      "-f",
+      "1",
+      "-fr",
+      "1",
+      "-wdt",
+      "192",
+      "-hgt",
+      "192",
+      "-q",
+      "20",
+      "-b",
+      "/home/youngcc/yolox_project/experiments/eva01_fenet_scaled_rms_v1/runs/board_encode_20261129_015932_330399/stream.bin",
+      "--ReconFile=/home/youngcc/yolox_project/experiments/eva01_fenet_scaled_rms_v1/runs/board_encode_20261129_015932_330399/encoder_recon10.yuv"
+    ],
+    "decoder_command": [
+      "/home/youngcc/yolox_project/fcm_l37/fcm_bundle/hm/bin/TAppDecoderStatic",
+      "-b",
+      "/home/youngcc/yolox_project/experiments/eva01_fenet_scaled_rms_v1/runs/board_encode_20261129_015932_330399/stream.bin",
+      "-o",
+      "/home/youngcc/yolox_project/experiments/eva01_fenet_scaled_rms_v1/runs/board_encode_20261129_015932_330399/decoded10.yuv"
+    ],
+    "board_encode_execution_completed": true,
+    "codec_roundtrip_completed": true,
+    "measured": {
+      "prefix_api_ms": {
+        "mean": 1609.179894800127,
+        "median": 1538.5769650001748,
+        "p95": 1834.8777187999985
+      },
+      "feature_check_pack_ms": {
+        "mean": 2.8312873999311705,
+        "median": 2.3172609999164706,
+        "p95": 4.529873199862777
+      },
+      "fenet_api_ms": {
+        "mean": 46.71819699997286,
+        "median": 46.49513399999705,
+        "p95": 47.435220399984246
+      },
+      "latent_check_stats_quant_tile_write_ms": {
+        "mean": 21.480323400101042,
+        "median": 22.271955000178423,
+        "p95": 35.534912000002805
+      },
+      "hm_encode_process_ms": {
+        "mean": 325.88732739995976,
+        "median": 326.49054300009084,
+        "p95": 330.043170999852
+      },
+      "bitstream_read_metadata_prepare_ms": {
+        "mean": 0.12786520001100143,
+        "median": 0.14233199999580393,
+        "p95": 0.14985660009187995
+      },
+      "board_encode_ms": {
+        "mean": 2006.2248952001028,
+        "median": 1950.2216720002252,
+        "p95": 2218.0847180000455
+      },
+      "bitstream_bytes": {
+        "mean": 10385.0,
+        "median": 10385.0,
+        "p95": 10385.0
+      }
+    },
+    "per_call": [
+      {
+        "prefix_api_ms": 1869.7804779999387,
+        "feature_check_pack_ms": 2.1950539999124885,
+        "fenet_api_ms": 46.53946600001291,
+        "latent_check_stats_quant_tile_write_ms": 1.7916840001817036,
+        "hm_encode_process_ms": 330.5207389998941,
+        "bitstream_read_metadata_prepare_ms": 0.09158300008493825,
+        "board_encode_ms": 2250.919004000025,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1443.6716370000795,
+        "feature_check_pack_ms": 5.073765999895841,
+        "fenet_api_ms": 47.65915899997708,
+        "latent_check_stats_quant_tile_write_ms": 22.302287999991677,
+        "hm_encode_process_ms": 326.49054300009084,
+        "bitstream_read_metadata_prepare_ms": 0.14233199999580393,
+        "board_encode_ms": 1845.3397250000307,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1538.5769650001748,
+        "feature_check_pack_ms": 2.216054000200529,
+        "fenet_api_ms": 46.47734199988918,
+        "latent_check_stats_quant_tile_write_ms": 38.84306800000559,
+        "hm_encode_process_ms": 323.9621200000329,
+        "bitstream_read_metadata_prepare_ms": 0.14612299992222688,
+        "board_encode_ms": 1950.2216720002252,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1695.2666820002378,
+        "feature_check_pack_ms": 2.3543019997305237,
+        "fenet_api_ms": 46.49513399999705,
+        "latent_check_stats_quant_tile_write_ms": 22.19262200014782,
+        "hm_encode_process_ms": 320.3303360000973,
+        "bitstream_read_metadata_prepare_ms": 0.10849799991774489,
+        "board_encode_ms": 2086.747574000128,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1498.6037120002038,
+        "feature_check_pack_ms": 2.3172609999164706,
+        "fenet_api_ms": 46.41988399998809,
+        "latent_check_stats_quant_tile_write_ms": 22.271955000178423,
+        "hm_encode_process_ms": 328.1328989996837,
+        "bitstream_read_metadata_prepare_ms": 0.15079000013429322,
+        "board_encode_ms": 1897.8965010001048,
+        "bitstream_bytes": 10385
+      }
+    ],
+    "warmups": [
+      {
+        "prefix_api_ms": 1487.722328000018,
+        "feature_check_pack_ms": 2.272053000069718,
+        "fenet_api_ms": 48.04940299982263,
+        "latent_check_stats_quant_tile_write_ms": 3.121084000213159,
+        "hm_encode_process_ms": 331.4508489997934,
+        "bitstream_read_metadata_prepare_ms": 0.09304000013798941,
+        "board_encode_ms": 1872.708757000055,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1526.5948569999637,
+        "feature_check_pack_ms": 2.3913439999887487,
+        "fenet_api_ms": 46.59196400007204,
+        "latent_check_stats_quant_tile_write_ms": 1.8226010001853865,
+        "hm_encode_process_ms": 330.5014879997543,
+        "bitstream_read_metadata_prepare_ms": 0.1061650000337977,
+        "board_encode_ms": 1908.008418999998,
+        "bitstream_bytes": 10385
+      },
+      {
+        "prefix_api_ms": 1510.0823719999426,
+        "feature_check_pack_ms": 2.1725960000367195,
+        "fenet_api_ms": 46.61063200001081,
+        "latent_check_stats_quant_tile_write_ms": 1.8424340000819939,
+        "hm_encode_process_ms": 337.47806200017294,
+        "bitstream_read_metadata_prepare_ms": 0.08866600001056213,
+        "board_encode_ms": 1898.2747620002556,
+        "bitstream_bytes": 10385
+      }
+    ],
+    "last_output_shape": [
+      1,
+      256,
+      12,
+      12
+    ],
+    "last_hm_restored_shape": [
+      1,
+      256,
+      12,
+      12
+    ],
+    "last_quantization_hm_latent_error": {
+      "relative_l2": 0.1398323426539664,
+      "cosine": 0.9902234570788256,
+      "max_abs": 2.2526100277900696
+    },
+    "latent_float32_bytes": 147456,
+    "bitstream_sha256": "06d2f6c29ab04a8f4d05a1925ecbdac9cb00ab591eb43bff51d7f7f8eb56d905",
+    "encoder_decoder_reconstruction_matches": true,
+    "bytes_note": "HM 비트스트림만 포함. 통계/JSON/전송 헤더/네트워크는 제외.",
+    "quality_note": "동작과 형상·유한값 점검 완료. DRNet 이후 특징 품질/최종 탐지/mAP 합격을 뜻하지 않음.",
+    "timing_note": "실제 연속 구간을 측정한 값이며 앞선 개별 중앙값의 합이 아님. 고정 입력1개 반복/서버 없는 보드 부호화 서비스시간이고 센서 E2E가 아님.",
+    "codec_profile": "기존 HM config + 명시적10bit400/intra/QP. combined4 추가 옵션 없음."
+  },
+  "bitstream_sha256_matches_previous_isolated_hm_test": true,
+  "observed_board_encode_min_ms": 1845.3397250000307,
+  "observed_board_encode_max_ms": 2250.919004000025,
+  "scope": "고정 정규화 입력1개, 실제 보드 연속 부호화 구간5회 측정. 카메라/전처리/네트워크/서버/DRNet/탐지/mAP와 정식 성능 비교 제외."
+}
