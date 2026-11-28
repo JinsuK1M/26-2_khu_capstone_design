@@ -90,3 +90,25 @@ manifest는 정상이다. 보드 파일 내용이 달라진 경위는 미확정�
 모두 정상이면 기존 비정상 manifest를 백업하고 정상 설정을 복구한 뒤 실행기를 호출한다.
 누락/크기/해시 불일치가 있으면 전체 목록을 출력하고 모델을 건드리지 않은 채 중단한다.
 복구 보고서의 completed는 무결성/설정 확인 완료이며 FENet NPU 성공을 의미하지 않는다.
+
+번들 데이터 재전송 복구 (2026-11-29)
+보드 보고: 10개 파일 모두 size_mismatch. 실제 크기는 아직 미확인이다.
+보드 여유 공간은 사용자 확인 기준 8.5GB이며, 현재 공간 부족 상태는 아니다.
+이 결과만으로 불일치가 발생한 원인이나 NPU 호환성을 판단하지 않는다.
+Mac의 원본 파일 및 기존 전달 압축파일 내부 10개 파일은 모두 기준 크기/해시와 일치했다.
+
+새 전달 파일: eva01_fenet_L100_20k_bundle_data.tar.gz
+크기: 80435326 bytes (내부 원본 합계 86603395 bytes)
+SHA256: efa0c817f5f1ee15e4b11c625dcb4cb0aec8a88b4cf8096053432f0bdbb8b3c9
+이는 데이터 복구용으로 새로 만든 압축파일의 해시다. 팀원 원본 tar.gz 해시와 구분한다.
+기존 로그/실행기/검사 설정을 덮지 않도록 bundle/ 안의 원본 10개 파일만 포함했다.
+
+새 repair_bundle_manifest.py를 src/에 복사한 뒤 보드에서:
+  python -u src/repair_bundle_manifest.py --restore-archive ../eva01_fenet_L100_20k_bundle_data.tar.gz --run
+
+압축파일 해시/여유 공간을 확인하고 임시 폴더에 풀어 10개 파일의 크기/해시를 검사한다.
+검증이 끝난 후에만 기존 bundle을 bundle_before_restore_<시각>에 보관하고 교체한다.
+기존 파생 fixed ONNX도 .before_restore_<시각>.bak으로 보관하여 CPU 단계에서 다시 만든다.
+잘못된 기존 manifest도 별도 .bak으로 보관한 뒤 복구한다. 기존 runs는 그대로 유지한다.
+그 후 CPU 비교 → RKNN 변환 → 실제 보드 샘플 비교를 실행한다.
+이 도구의 Mac 파일 복구 검사는 통과했다. 보드 복구 및 NPU 검사는 아직 미실행이다.

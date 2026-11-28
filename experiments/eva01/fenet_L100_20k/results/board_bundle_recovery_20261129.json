@@ -1,0 +1,36 @@
+{
+  "state": "integrity_failure_reported",
+  "source": "user supplied board console output",
+  "board_run": "runs/bundle_repair_20261129_004134_024461",
+  "mismatched_files": [
+    "coco500_ids.txt",
+    "fenet_eva_k4.onnx",
+    "samples/input_0.npy",
+    "samples/input_1.npy",
+    "samples/input_2.npy",
+    "samples/output_torch_0.npy",
+    "samples/output_torch_1.npy",
+    "samples/output_torch_2.npy",
+    "spec.json",
+    "verify_onnx.py"
+  ],
+  "observed_status": "size_mismatch for all 10 files; actual sizes not supplied",
+  "available_disk_user_report": "8.5G available, 59G total, 48G used, 85% usage",
+  "cause": "unconfirmed",
+  "rknn_started": false,
+  "local_archive_check": "all 10 original delivery archive members match expected sizes and SHA256",
+  "recovery_archive_sha256": "efa0c817f5f1ee15e4b11c625dcb4cb0aec8a88b4cf8096053432f0bdbb8b3c9",
+  "recovery_archive_bytes": 80435326,
+  "local_recovery_validation": {
+    "state": "completed",
+    "checks": [
+      "reject wrong archive hash without modification",
+      "reject insufficient space without modification",
+      "restore actual archive and verify all 10 files",
+      "preserve original bundle, derived ONNX and empty manifest",
+      "reject unexpected archive members before install",
+      "run board script only after successful integrity check; propagate runner exit code"
+    ]
+  },
+  "scope": "Mac 파일 복구 도구 검사와 사용자 보드 무결성 실패 기록. 실제 보드 복구·RKNN 변환·NPU 실행·mAP 검증 아님."
+}
