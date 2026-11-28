@@ -1,0 +1,90 @@
+{
+  "state": "downloaded_and_verified",
+  "source": "actual local archive rechecked after user download",
+  "archive_name": "eva01_L100_20k_qp20_board_handoff_20261129_015932.tar.gz",
+  "archive_bytes": 4876887,
+  "archive_sha256": "0d741cbfb19553031729503e6abc1b191ac852c9d361daf87b7e0d85a4a5c627",
+  "verified_manifest_files": 17,
+  "total_archive_members": 18,
+  "manifest": {
+    "version": "eva01_L100_20k_qp20_board_handoff_v1",
+    "source_board_run": "board_encode_20261129_015932_330399",
+    "checkpoint_sha256": "2cbbd46259851bad0052b418464cd866097e0e01bb60ae368b213ab040960650",
+    "split_k": 4,
+    "prefix_rknn_sha256": "b6d833638fe9e99e54b1fa8dd5fa13cb611c8216ae50965c8e27b302e531ebb6",
+    "fenet_rknn_sha256": "942670e34c2ff78fa64c62d9f8c06d9a1a4250efcbb9caf3343ccb0544f54dac",
+    "compatibility_with_teammate_eva_path": "not_yet_confirmed",
+    "files": {
+      "README.txt": {
+        "bytes": 2705,
+        "sha256": "e26d6cf15be123ff6606847be2b7cfdd838b5f994c16c4c6187c48e83b24e47d"
+      },
+      "code/fcm_common.py": {
+        "bytes": 4041,
+        "sha256": "9460670f9c476b12bf082751c1e743f2eea997a3eaf45af67b2db8ed9704083c"
+      },
+      "codec/decoded10.yuv": {
+        "bytes": 73728,
+        "sha256": "ebdd4772d197ab22811e1a4b5f124bb26e9ca19a157e802a216a3084d3a9870e"
+      },
+      "codec/encoder_intra_main_rext.cfg": {
+        "bytes": 8886,
+        "sha256": "47fd69a48c0c3b69d5ea9ab28ddb755e384e17311b63512ca3ce844af5195e98"
+      },
+      "codec/input10.yuv": {
+        "bytes": 73728,
+        "sha256": "3c6b2edd4940dc892b06218b0fd94fbf4253cbcc4ec3a62812245d6e41daf226"
+      },
+      "payload/metadata.json": {
+        "bytes": 271,
+        "sha256": "3c745d95e443dc400d14b553b013d108d45c7e838f5f1d003bbdbe73bafe746a"
+      },
+      "payload/stream.bin": {
+        "bytes": 10385,
+        "sha256": "06d2f6c29ab04a8f4d05a1925ecbdac9cb00ab591eb43bff51d7f7f8eb56d905"
+      },
+      "records/board_encode_report.json": {
+        "bytes": 8549,
+        "sha256": "4846a9ca33e53f2537a9ea2e2757e35d1ca1bb211b8e3f883f568ab403e5a372"
+      },
+      "records/fenet_numeric_report.json": {
+        "bytes": 9986,
+        "sha256": "20f6917fad67eddffa1e4264165dc0ebc41fd825dcb5b293a60218bdbdbc5012"
+      },
+      "records/fenet_original_spec.json": {
+        "bytes": 1471,
+        "sha256": "233e3d85678eea3186aec20f2dfd70146ebaeffafdfebb3ee04ecd11c1dd8d2b"
+      },
+      "records/prefix_contract.json": {
+        "bytes": 1995,
+        "sha256": "0b300378b248c790f2bd63d865f90dfde2e9af2970a2daaab2a07e62f2116fe5"
+      },
+      "reference/fenet_y_npu.npy": {
+        "bytes": 147584,
+        "sha256": "d859e4e3111cf3f3ed0e4bfe76bfaad9bc0d8ff511643163093278bcf6d8c482"
+      },
+      "reference/frame.jpg": {
+        "bytes": 181374,
+        "sha256": "fb4914d123d97c440cd127ef0e98d4bdc68cd88e2683657528928b4a34014e16"
+      },
+      "reference/input_normalized_nchw.npy": {
+        "bytes": 1486976,
+        "sha256": "d052cb1daf3bc3cbf18dabbd846598aad36a798797728702692413e591a3b24d"
+      },
+      "reference/k4_feature_cpu.npy": {
+        "bytes": 2726016,
+        "sha256": "4a3dcc5ffa460ef92255060f9f9d3305522f2a58d3556363dfc35100c6a609c3"
+      },
+      "reference/k4_feature_npu.npy": {
+        "bytes": 2726016,
+        "sha256": "b395b6a814f32339c32e8a9205b26d7f8fdb2cbb68aaabc923d0918bf91744af"
+      },
+      "reference/latent_after_hm.npy": {
+        "bytes": 147584,
+        "sha256": "cda971c5a86cbfc3ff1b80b09f68a0225c5d05e7705c47a9ea7304c456592218"
+      }
+    }
+  },
+  "sent_to_teammates": false,
+  "scope": "보드 전달 자료 생성·맥북 수신·전체 해시 검증 완료. 서버 복호화/DRNet/탐지 실행 및 팀원 수신 확인은 아직 아님."
+}
