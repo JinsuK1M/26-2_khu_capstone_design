@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime
 from time import perf_counter
-import hashlib,json,sys
+import hashlib,json,sys,subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=Path.home()/'yolox_project/experiments/eva01_fenet_L100_20k'
@@ -101,18 +101,17 @@ def main():
         report['baseline_nhwc_vs_nchw']=metrics(layout_outputs['nhwc'],layout_outputs['nchw'])
         np.save(folder/'baseline_nhwc_sample0.npy',layout_outputs['nhwc'],allow_pickle=False)
         stage('배율 조정 후보 RKNN 빌드 (기존 모델/설정 덮어쓰지 않음)')
-        from rknn.api import RKNN
-        engine=RKNN(verbose=True)
-        try:
-            if engine.config(target_platform='rk3588') not in (0,None):raise RuntimeError('config 실패')
-            if engine.load_onnx(model=str(candidate))!=0:raise RuntimeError('후보 ONNX 로딩 실패')
-            tick=perf_counter()
-            if engine.build(do_quantization=False)!=0:raise RuntimeError('후보 RKNN 빌드 실패')
-            report['build_seconds']=perf_counter()-tick
-            target=folder/'fenet_scaled_rms_fp.rknn'
-            if engine.export_rknn(str(target))!=0:raise RuntimeError('후보 RKNN 저장 실패')
-        finally:engine.release()
-        report['candidate_rknn_file']=str(target.relative_to(ROOT));report['candidate_rknn_sha256']=sha(target)
+        target=folder/'fenet_scaled_rms_fp.rknn'
+        child_report=folder/'build_report.json'
+        subprocess.run([sys.executable,'-X','faulthandler','-u',str(ROOT/'src/build_candidate.py'),
+                        '--output',str(target),'--report',str(child_report)],check=True)
+        built=json.loads(child_report.read_text())
+        if built.get('state')!='completed' or built.get('source_onnx_sha256')!=meta['candidate_sha256']:
+            raise RuntimeError('독립 빌드 완료/소스 해시 확인 실패')
+        if sha(target)!=built['rknn_sha256']:raise RuntimeError('독립 빌드 RKNN 파일 해시 불일치')
+        report['build_seconds']=built['build_seconds']
+        report['build_process']='separate Python process; no RKNNLite import in builder'
+        report['candidate_rknn_file']=str(target.relative_to(ROOT));report['candidate_rknn_sha256']=built['rknn_sha256']
         stage('새 후보 CORE0 실행: 명시적 NHWC 입력, 워밍업3회, 샘플별5회')
         engine=load_engine(target)
         rows=[]

@@ -1,0 +1,15 @@
+{
+  "archive_bytes": 4269,
+  "archive_sha256": "93a89c4e21e34eab8724b60fd80639a24038844db90bd4a469b9e70dc28ad2aa",
+  "files": {
+    "src/run_board_check.py": {
+      "bytes": 9031,
+      "sha256": "6b4fbb7fd8ffddc419a8e04a4846b105c5843eb92ff949c38f0f1dc3b41bab64"
+    },
+    "src/build_candidate.py": {
+      "bytes": 2705,
+      "sha256": "e8bad1c76bf8eda57b6895ff9583f188c1005df56b651284faf8f0d37a09f714"
+    }
+  },
+  "model_unchanged_sha256": "ea5300c11b205c48548d9b50b22609b3cacd08eff30183eaf13418b20d2ebfbc"
+}

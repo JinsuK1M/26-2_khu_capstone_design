@@ -31,3 +31,26 @@ FCM 학습·가중치 교체·코덱·DRNet·최종 탐지·mAP·정식 속도 �
 Mac에서 run_from_mac.sh를 실행하면 알려진 압축파일을 전송하고 새 실험 폴더에
 해시 확인 후 설치한다. 기존 동일 후보 파일이 다른 내용이면 덮어쓰지 않고 중단한다.
 실행 출력은 Mac runs/mac_scaled_rms_<시각>_<PID>.log에 남긴다.
+
+
+2026-11-29 01:28 실제 보드 진행:
+후보CPU 출력은 번들샘플3개 및 저장된 실제 보드 특징에서 기존 정적 모델과 차이0.
+기존 RKNN sample0 NCHW/NHWC 출력도 차이0이며 상대L2는 둘 다0.178124586.
+입력 배치 변경이 이 샘플의 오차를 해결하지 못함을 확인했다.
+그 후 rknn.api import → torch import에서 ValueError Unknown level WARNING으로 중단됐다.
+후보 ONNX load/build 및 새 후보 NPU 실행은 아직 시작하지 않았다.
+
+실행 코드 보강:
+RKNNLite 실행 뒤 동일 Python 프로세스에서 변환기를 import하던 구성을 변경했다.
+변환은 src/build_candidate.py를 새 Python 프로세스로 실행한다.
+상위 프로세스에서 새 빌드 완료 기록/소스 해시/RKNN 해시를 확인한 뒤 NPU 실행으로 간다.
+가중치/후보 ONNX/입출력/코어/양자화/허용오차는 변경하지 않았다.
+
+Mac run_from_mac.sh는 이제 이미 설치된 후보에 약4KiB 코드 패치만 전송한다.
+초기 모델 전달 묶음과 configs/delivery.json은 이전 전달 기록으로 보존한다.
+새 코드 패치 기록은 configs/process_patch.json이다. 기존 실행 코드는 .bak으로 보관한다.
+이 경로는 앞서 초기 후보 묶음이 설치된 보드에 사용한다.
+로컬 검증: 이름 WARNING이 없어진 로깅 상태를 재현한 제어용 fixture에서,
+새 프로세스의 빌드 제어 흐름이 성공하고 실패 상태가 전달되는 것을 확인했다.
+또한 실제 전달 코드 패치 설치/해시/이전 코드 보관/셸 문법을 확인했다.
+이는 실제 RKNN 패키지 또는 보드에서 수정본 성공을 입증하는 결과는 아니다.
