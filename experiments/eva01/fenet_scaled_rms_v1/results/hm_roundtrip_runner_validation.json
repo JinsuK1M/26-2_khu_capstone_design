@@ -1,0 +1,14 @@
+{
+  "state": "local_control_validation_completed",
+  "checks": [
+    "original quantizer on a CPU sample and 192x192 uint16 serialization",
+    "mock encoder/decoder file roundtrip and restoration shape",
+    "wrong decoded file size rejected",
+    "changed quantizer source rejected",
+    "SSH stdin script forwarding and exit status 0/2/255 with Mac log preservation"
+  ],
+  "actual_hm_test": false,
+  "actual_board_test": false,
+  "new_packages_installed": false,
+  "scope": "로컬 제어 흐름/양자화 코드 점검. 모의 코덱 바이트 수나 시간을 실제 압축 성능으로 사용하지 않음."
+}
