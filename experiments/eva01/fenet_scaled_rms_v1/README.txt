@@ -162,3 +162,20 @@ manifest에 등록된17개 파일 및 manifest 자체를 포함한18개 멤버�
 다운로드 원본과 보드가 출력한 전체 해시가 같고 내부 파일별 크기/해시도 일치한다.
 팀원에게 자동 전송하지 않았다. 서버에서 같은20k DRNet/복원 wrapper/suffix 실행은 미확인이다.
 기록: results/server_handoff_download_verified_20261129.json
+
+
+2026-11-29 팀원 확인 및 golden 직접 대조:
+첨부 golden ZIP 전체SHA256 9156a00b51d24f053678d44931f67656155dbcaf28a71971b5e232bfc9d9a8bf 일치.
+Mac 기존 quantizer로 golden3샘플 양자화 프레임/YUV가 모두일치했고,
+제공된 QP20/25 복호 프레임의 통계 복원6경우도 모두최대차이0이었다.
+서버 담당자는 HM 재부호화/복호화 및 golden3×2 전체 경로의 비트 일치를 보고했다.
+이 서버 실행 자체를 로컬에서 직접 재현한 것은 아니다.
+현재 양자화/코덱 규격은 제공된 기준 샘플에서 일치가 확인됐고, 서버 DRNet 미수신으로4~5단계는 대기 중이다.
+확정 호출: dequantize(frame,256,12,12,std,mean) 뒤 dec((1,1408,22,22),recon)["features"].
+기존 YOLOX 상수가 박힌 compress/decompress는 EVA에 재사용하지 않는다.
+기록: results/team_codec_alignment_20261129.json 및 golden_comparison_20261129.json.
+
+공유용 경로 독립 RMS CLI는 experiments/eva01/fenet_rms16_tools에 보관했다.
+현재20k의 원본/상수접기 경로 CPU 비교와 중복/범위초과/기존파일 보존 검사를 통과했다.
+최종87k는 미수령이며 새 CLI 산출물의 실제 NPU 검증도 별도 수행해야 한다.
+기존 보드 검증 모델/결과는 변경하지 않았다.

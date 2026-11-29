@@ -1,0 +1,13 @@
+{
+  "state": "local_guard_validation_completed",
+  "checks": [
+    "wrong_shape",
+    "duplicates",
+    "double_transform",
+    "preserve_existing",
+    "fp16_range_failure"
+  ],
+  "existing_files_preserved": true,
+  "failed_validation_did_not_publish_onnx": true,
+  "scope": "현재20k 모델의 CPU/실패 제어 검사. 최종87k 가중치/NPU/Python3.8 런타임 검증은 아님."
+}

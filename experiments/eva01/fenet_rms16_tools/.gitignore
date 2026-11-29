@@ -1,0 +1,3 @@
+*.onnx
+*.zip
+__pycache__/

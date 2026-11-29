@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "state": "codec_contract_sample_alignment_confirmed_drnet_pending",
+  "local_direct_verification": {
+    "golden_zip_sha256": "9156a00b51d24f053678d44931f67656155dbcaf28a71971b5e232bfc9d9a8bf",
+    "quantized_frame_and_yuv_exact_for_samples": 3,
+    "provided_decoded_frame_dequantized_reconstruction_exact_cases": 6,
+    "actual_hm_encode_decode_run_locally_for_golden": false
+  },
+  "server_teammate_report_relayed_by_user": {
+    "manifest_files_matched": 17,
+    "board_bitstream_server_decoded_bit_exact": true,
+    "board_raw_frame_server_reencoded_bit_exact": true,
+    "statistics_restore_equal_max_abs": 0,
+    "golden_cases_qp": [
+      20,
+      25
+    ],
+    "golden_samples": 3,
+    "quantization_hm_bitstream_decoding_dequantization_all_bit_exact_reported": true,
+    "extra_intra_period_gop_flags_do_not_change_bitstream_reported": true,
+    "drnet_not_received_yet": true,
+    "drnet_and_suffix_steps_4_5_executed": false
+  },
+  "confirmed_eva_contract_from_fcm_teammate": {
+    "latent_CHW": [
+      256,
+      12,
+      12
+    ],
+    "frame_HW": [
+      192,
+      192
+    ],
+    "tile_grid": [
+      16,
+      16
+    ],
+    "tile_order": "row major: c//16,c%16",
+    "quantization": "whole tensor minmax clamp01, floor(x*1024), clamp max1023",
+    "inverse": "frame/1023 -> untile -> whole tensor mean/std restoration",
+    "metadata": "std,mean; PyTorch sample std N-1; no minmax",
+    "decoder_call": "dec((1,1408,22,22), dequantize(frame,256,12,12,std,mean))[\"features\"]",
+    "use_generic_functions_instead_of_hardcoded_yolox_compress_decompress": true
+  },
+  "metric_scope_note": "보드 측13.98%는 DRNet 전 FENet 잠재 특징 압축 전후 오차. 팀원 언급31~37%는 비교 지점이 명시되지 않아 직접 비교하지 않는다.",
+  "next": "현재20k와 같은 학습 버전 DRNet 수신 후 서버 복원/특징/suffix 검출 확인. 최종87k는 쌍 모델 교체 후 CPU/실제 NPU 재검증.",
+  "scope": "로컬 직접 확인과 사용자 전달 팀원 보고를 구분한 현재 상태. 서버의 실행 로그/DRNet/최종 탐지/mAP를 직접 검증한 기록은 아님."
+}

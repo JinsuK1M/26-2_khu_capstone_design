@@ -1,0 +1,21 @@
+{
+  "state": "completed",
+  "samples": [
+    {
+      "sample": 0,
+      "exact_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "sample": 1,
+      "exact_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "sample": 2,
+      "exact_equal": true,
+      "max_abs": 0.0
+    }
+  ],
+  "scope": "새 CLI의 상수 접기 경로 출력과 기존에 보드 검증한 후보의 ONNX CPU 출력 비교. 새 CLI 산출물의 NPU 실행 검증은 아님."
+}

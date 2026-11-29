@@ -1,0 +1,59 @@
+{
+  "state": "local_golden_comparison_completed",
+  "scope": "Mac 기존 양자화 함수와 golden 프레임/YUV/제공된 복호 프레임의 역양자화 비교. Mac에서 HM 재부호화·재복호화한 결과는 아님.",
+  "samples": [
+    {
+      "sample": 0,
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "qp": {
+        "20": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 10826
+        },
+        "25": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 6390
+        }
+      }
+    },
+    {
+      "sample": 1,
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "qp": {
+        "20": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 9606
+        },
+        "25": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 5609
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "qp": {
+        "20": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 9830
+        },
+        "25": {
+          "restored_exact_equal": true,
+          "max_abs": 0.0,
+          "bitstream_bytes": 5734
+        }
+      }
+    }
+  ],
+  "golden_zip_sha256": "9156a00b51d24f053678d44931f67656155dbcaf28a71971b5e232bfc9d9a8bf",
+  "quantizer_source_sha256": "9460670f9c476b12bf082751c1e743f2eea997a3eaf45af67b2db8ed9704083c"
+}
