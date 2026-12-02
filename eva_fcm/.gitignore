@@ -1,0 +1,11 @@
+*.pth
+*.pt
+*.onnx
+*.npy
+*.zip
+*.tar.gz
+*.bin
+*.yuv
+logs/
+save/
+__pycache__/

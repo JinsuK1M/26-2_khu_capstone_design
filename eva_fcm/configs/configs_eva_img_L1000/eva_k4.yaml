@@ -1,0 +1,43 @@
+name: &task_name eva_k4
+
+vision_model:
+  arch: eva01_det
+  splits: k4
+  integer_conv_weight: False
+  p6_required: False
+
+dataset:
+  type: OpenImageEVALMDB
+  validation_type: ValidationEVALMDB
+  validation_file: validation.lmdb
+
+fedrnet:
+  task_name: *task_name
+  g_a: SingleFENetN2
+  g_s: SingleDRNetN2
+  L: 1
+  F_d: [1408]
+  M: 256
+  P: 512
+  groups: [0, 16, 16, 32, 64, 128]
+  sls_flag: False
+  levels: 8
+  num_slices: 5
+  mask_selection: True
+  layer_wise_padding: False
+
+training:
+  epochs: 22
+  milestones: [10, 15, 18, 20]
+  gamma: [1e-4, 5e-5, 1e-5, 5e-6, 1e-6]
+  no_gain: 0
+  qps: [20, 25]
+  qp_weights:
+
+loss_parameters:
+  type: SobelEdgeWeightedRateDistortionLoss
+  weights: [1.0]
+  edge_weight: 10
+  lmbda: {0: 10, 1: 25, 2: 50, 3: 100, 4: 250, 5: 500, 6: 750, 7: 1000}
+  second_weights: [1.0]
+  second_loss_type: SobelEdgeWeightedMSE_Loss
