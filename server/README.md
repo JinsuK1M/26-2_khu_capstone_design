@@ -63,3 +63,7 @@ python yolox_eval.py --data data/coco.yaml --limit 500 --only ACD --qp 20,25 --h
 자세한 수치와 측정 범위는 [서버 실험 기록](../docs/experiments_2026-11-04.md)과 `results/2026-11-04/`에 있다.
 
 **아직 하지 않은 것:** 보드–서버 실제 네트워크 연결과 E2E 지연, 보드 NPU FENet 경로의 mAP, 물체가 분명한 카메라 프레임에서의 비교.
+
+## EVA-01 확장 (2026-11-24 ~ 11-30)
+
+대형 모델 EVA-01(약 10.7억 파라미터)을 앞 4블록 뒤에서 나눈 서버 코드는 [`eva/`](eva/README.md)에 있다. 보드의 HM 비트스트림(약 8~10 KB)을 받아 DRNet 복원 후 blocks[4]부터 Cascade R-CNN까지 실행하며, 최종 8.7만 장 가중치로 보드 카메라 연결에서 서버 처리 중앙값 1,142 ms를 기록했다. 환경은 [EVA Mac 서버 환경](../docs/eva_server_setup_mac.md), 결과는 [EVA 서버 실험 기록](../docs/experiments_eva_2026-11.md)에 있다.
