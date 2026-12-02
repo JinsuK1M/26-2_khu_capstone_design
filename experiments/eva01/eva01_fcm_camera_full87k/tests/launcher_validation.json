@@ -1,0 +1,18 @@
+{
+  "scope": "Local fake SSH/SCP with real launcher; not actual camera run",
+  "checks": [
+    {
+      "case": "upload_fail",
+      "passed": true
+    },
+    {
+      "case": "success",
+      "passed": true
+    },
+    {
+      "case": "remote_fail",
+      "passed": true
+    }
+  ],
+  "loopback_forward_before_destination": true
+}

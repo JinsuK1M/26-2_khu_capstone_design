@@ -1,0 +1,28 @@
+{
+  "state": "failed",
+  "scope": "Mac CPU sample checks only; no RKNN/NPU/live server/mAP validation.",
+  "samples": [
+    {
+      "sample": 0,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.271573828685964e-07,
+        "max_abs": 1.9073486328125e-05
+      }
+    },
+    {
+      "sample": 1,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.208105068898789e-07,
+        "max_abs": 1.9073486328125e-05
+      }
+    },
+    {
+      "sample": 2,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.210092449147033e-07,
+        "max_abs": 1.9073486328125e-05
+      }
+    }
+  ],
+  "error": "CalledProcessError(1, ['/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/model_compatibility/eva01/.venv/bin/python', '-u', '/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/src/convert_fenet_rms.py', '--input-model', '/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/bundle/bundle_fenet_L100_full/fenet_eva_k4.onnx', '--output-model', '/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/models/fenet_full_rms16.onnx', '--samples-dir', '/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/bundle/bundle_fenet_L100_full/samples', '--fold-static', '--report', '/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/results/rms16_validation.json'])"
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Mac CPU transformation and failure guards; not actual board execution",
+  "checks": [
+    {
+      "case": "zero",
+      "cpu_error": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "case": "sample2_x2",
+      "cpu_error": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "case": "duplicate",
+      "rejected": true
+    },
+    {
+      "case": "wrong_rms_count",
+      "rejected": true
+    },
+    {
+      "case": "nan",
+      "rejected": true
+    },
+    {
+      "case": "shape",
+      "rejected": true
+    }
+  ]
+}

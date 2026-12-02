@@ -1,0 +1,21 @@
+{
+  "state": "local_checks_passed",
+  "date": "2026-11-29",
+  "source": "provided eva_protocol (1).md and eva_send_test (1).py.zip inspected read-only; original client retained under vendor",
+  "tests": [
+    "one connection, three framed requests, fragmented response reads",
+    "verified real saved 10385-byte payload and metadata forwarded exactly",
+    "board loop orchestration with fixture encoder only",
+    "frame mismatch, server error, disconnect, oversized reply stop and preserve failed report",
+    "invalid std rejected",
+    "Mac launcher install/hash/sequence checked with fixture ssh/scp; saved failure prevents board stage",
+    "Python3.10 AST syntax and bash syntax checks",
+    "delivery archive internal hashes checked"
+  ],
+  "unittest_count": 5,
+  "actual_network_test_performed": false,
+  "new_board_pipeline_physically_tested": false,
+  "requires": "User-run command while real server is running matching L100_20k DRNet",
+  "artifact_sha256": "7820e5056b89c8f2aa31cbaf6f61ee7783d95ccd72243a78e881770dd3bfb501",
+  "server_ms_boundary": "not verified; RTT-server_ms recorded as transport_and_unmeasured_ms, not pure network"
+}

@@ -76,3 +76,19 @@ fcm_hw_comparisons/
 live_server_runs/
 hevc_test/
 runs/
+
+# Experimental runtime and generated outputs
+.venv*/
+*.whl
+*.safetensors
+*.pkl
+*.pickle
+*.avi
+**/yolov5/
+alternating_runs/
+three_way_runs/
+**/bundle/
+**/saved/
+**/samples/
+**/golden/
+user_board_log.txt

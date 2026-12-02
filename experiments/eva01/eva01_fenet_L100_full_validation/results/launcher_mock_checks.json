@@ -1,0 +1,20 @@
+{
+  "scope": "Local fake SSH/SCP only; no real board inference or installation",
+  "checks": [
+    {
+      "case": "upload_failure",
+      "exit_code": 7,
+      "passed": true
+    },
+    {
+      "case": "successful_orchestration",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "remote_failure_preserved",
+      "exit_code": 9,
+      "passed": true
+    }
+  ]
+}

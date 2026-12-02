@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "scale": 32.0,
+  "samples": [],
+  "formula": "x / (32 * sqrt(mean((x/32)^2) + epsilon/1024)); numerator and trained weights unchanged",
+  "reason": "Restoring mean(x^2) before sqrt overflows FP16 for final87k. Restore scale after sqrt instead.",
+  "scope": "CPU equivalence and selected RMS intermediates for 3 supplied inputs only. Actual compiler/FP16/NPU must be rechecked.",
+  "input_sha256": "bd27eb403556bb0f4adfa1aecf31265a19ab1c4f0d5a0ef8e6fc8f31aecb93d1",
+  "error": "KeyError('/enc/g_a/nrms_block.0/blocks/blocks.0/Slice_1_output_0')"
+}

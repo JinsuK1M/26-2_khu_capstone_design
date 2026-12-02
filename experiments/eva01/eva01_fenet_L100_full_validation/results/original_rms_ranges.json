@@ -1,0 +1,164 @@
+{
+  "scope": "original FP32 CPU 3 supplied samples",
+  "samples": [
+    {
+      "sample": 0,
+      "intermediates": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 1499924.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 13907.7568359375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 4638179.5
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 42197.375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 19656590.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 101316.984375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 17615400.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 102558.3828125
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 2942455.25
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 31686.921875
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 2679711.75
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 29193.00390625
+        }
+      ]
+    },
+    {
+      "sample": 1,
+      "intermediates": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 1460714.75
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 15307.5869140625
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 5337521.5
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 44142.359375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 25099576.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 121414.453125
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 19555146.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 115507.109375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 4152414.5
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 42128.9140625
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 3674821.25
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 39542.171875
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "intermediates": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 1418077.125
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 12557.8291015625
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 4760574.5
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 40853.453125
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 23849936.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 112488.09375
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 21319800.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 125453.21875
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow_output_0",
+          "max_abs": 5087069.0
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean_output_0",
+          "max_abs": 49155.65625
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow_output_0",
+          "max_abs": 4344190.5
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean_output_0",
+          "max_abs": 47679.0
+        }
+      ]
+    }
+  ]
+}

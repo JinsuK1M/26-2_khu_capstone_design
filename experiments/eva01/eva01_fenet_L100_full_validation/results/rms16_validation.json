@@ -1,0 +1,146 @@
+{
+  "state": "failed",
+  "scope": "새 원본 ONNX 대비 RMS 변환의 CPU 수치·선택 중간값 범위 검사. RKNN/NPU/DRNet/최종 검출/mAP 검증 아님.",
+  "onnx": "1.16.1",
+  "onnxruntime": "1.23.2",
+  "input_model": "/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/bundle/bundle_fenet_L100_full/fenet_eva_k4.onnx",
+  "output_model": "/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/models/fenet_full_rms16.onnx",
+  "scale": 16.0,
+  "fold_static_requested": true,
+  "formula": "mean((x/scale)^2)*scale^2 = mean(x^2); numerator/epsilon unchanged",
+  "samples": [
+    {
+      "input_file": "/Users/jinsukim/Documents/Codex/2026-10-17/referenced-chatgpt-conversation-this-is-an-2/work/experiments/eva01_fenet_L100_full_validation/bundle/bundle_fenet_L100_full/samples/input_0.npy",
+      "input_sha256": "646ef8a854df434a13c877352a4a0d41a139d4502e0f151a87c656b34317b431",
+      "output_shape": [
+        1,
+        256,
+        12,
+        12
+      ],
+      "vs_new_original_onnx_cpu": {
+        "relative_l2": 2.1829780152542383e-07,
+        "max_abs": 1.1444091796875e-05
+      },
+      "rms_ranges": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+          "finite": true,
+          "max_abs": 5859.078125,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 13907.7490234375,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+          "finite": true,
+          "max_abs": 18117.892578125,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 42197.359375,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+          "finite": true,
+          "max_abs": 76783.5546875,
+          "within_fp16_finite_range": false
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 101317.0,
+          "within_fp16_finite_range": false
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+          "finite": true,
+          "max_abs": 68810.171875,
+          "within_fp16_finite_range": false
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 102558.40625,
+          "within_fp16_finite_range": false
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+          "finite": true,
+          "max_abs": 11493.96875,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 31686.92578125,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+          "finite": true,
+          "max_abs": 10467.6259765625,
+          "within_fp16_finite_range": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+          "finite": true,
+          "max_abs": 29193.009765625,
+          "within_fp16_finite_range": true
+        }
+      ]
+    }
+  ],
+  "stage": "CPU 입력 비교 1/3",
+  "input_sha256": "bd27eb403556bb0f4adfa1aecf31265a19ab1c4f0d5a0ef8e6fc8f31aecb93d1",
+  "input_initializer_count": 29,
+  "rms_changes": [
+    {
+      "pow": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean"
+    },
+    {
+      "pow": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+      "mean": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+      "pow_output": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+      "restored_mean_output": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean"
+    }
+  ],
+  "working_initializer_count": 52,
+  "working_initializers_preserved_by_rms": true,
+  "initializer_note": "RMS 변경은 working initializer를 보존함. 선택한 상수 접기는 원본의 파라미터 표현/이름/형상을 바꿀 수 있으므로 전체 출력으로도 검증함.",
+  "error": "RuntimeError('검사한 RMS 중간값이 FP16 유한 범위를 넘습니다. 범위/구조를 검토해야 합니다.')"
+}

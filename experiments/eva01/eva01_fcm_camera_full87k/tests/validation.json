@@ -1,0 +1,8 @@
+{
+  "scope": "Local real installer with fake HOME/flock, not board camera execution",
+  "fresh_install_passed": true,
+  "repeat_install_preserves_old_results": true,
+  "mismatch_rejected": true,
+  "camera_runtime_mock_tests": 3,
+  "actual_full87k_camera_run": "pending"
+}

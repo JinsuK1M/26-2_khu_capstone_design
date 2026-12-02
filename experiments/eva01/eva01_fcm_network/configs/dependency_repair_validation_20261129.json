@@ -1,0 +1,25 @@
+{
+  "state": "local_regression_passed",
+  "cause": "Previous encode helper was executed by SSH stdin, not saved on board. New network client incorrectly assumed its remote source file existed.",
+  "fix": "Delivery includes exact original helper at expected path; existing different contents are refused; models and runs excluded.",
+  "actual_user_result": {
+    "saved_state": "completed",
+    "payload_bytes": 10385,
+    "detections_each_call": 40,
+    "median_rtt_ms": 1116.4379750007356,
+    "median_server_ms": 1004.04,
+    "median_transport_and_unmeasured_ms": 113.46797500073558,
+    "board_state": "failed_before_model_init",
+    "error": "missing check_board_encode_path.py"
+  },
+  "local_checks": [
+    "Previously installed five-file tool state + missing helper upgraded via fixture SSH/SCP",
+    "Previous saved result preserved",
+    "saved failure stops subsequent board stage",
+    "framed protocol and client checks retained",
+    "archive internal sizes/hashes, Python3.10 AST, bash syntax"
+  ],
+  "actual_remote_repair_tested": false,
+  "next_command_argument": "board",
+  "archive_sha256": "4488e739115710976e2a40bdf6e494293dc769d8db529a081010d8f30d51aa25"
+}

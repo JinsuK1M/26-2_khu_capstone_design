@@ -1,0 +1,10 @@
+{
+  "source": "server teammate attachments, 2026-11-29",
+  "vendor_client_sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672",
+  "vendor_protocol_sha256": "e2b04704d7326db380f7503a3679334bf82e8e62988825607e4cdc9c1ab44d2e",
+  "base_encoder_script_sha256": "788d4ab82e357803662aa2294517cfd442f34178fb7cf32a0e71b814e9cdb63c",
+  "training_pair": "L100_20k",
+  "server_host": "100.90.83.29",
+  "server_port": 9997,
+  "scope": "Fixed-photo TCP integration. Not camera, mAP, or formal benchmark."
+}

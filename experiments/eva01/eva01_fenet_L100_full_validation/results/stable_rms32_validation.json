@@ -1,0 +1,997 @@
+{
+  "state": "completed",
+  "scale": 32.0,
+  "samples": [
+    {
+      "sample": 0,
+      "vs_new_original_onnx_cpu": {
+        "relative_l2": 2.1829780152542383e-07,
+        "max_abs": 1.1444091796875e-05
+      },
+      "rms_ranges": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/Slice_1_output_0_full_safe_div_0",
+          "max_abs": 38.272308349609375,
+          "min_abs": 2.9336661100387573e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+          "max_abs": 1464.76953125,
+          "min_abs": 8.606396845189934e-14,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 13.581786155700684,
+          "min_abs": 2.657975912094116,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Add",
+          "max_abs": 13.581786155700684,
+          "min_abs": 2.657975912094116,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 3.685347557067871,
+          "min_abs": 1.630329966545105,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 117.93112182617188,
+          "min_abs": 52.17055892944336,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.46320915222168,
+          "min_abs": 1.3228081741090136e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.46320915222168,
+          "min_abs": 1.3228081741090136e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/Slice_1_output_0_full_safe_div_1",
+          "max_abs": 67.30136108398438,
+          "min_abs": 5.494803190231323e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+          "max_abs": 4529.47314453125,
+          "min_abs": 3.0192862099376327e-15,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 41.20835876464844,
+          "min_abs": 2.0955138206481934,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Add",
+          "max_abs": 41.20835876464844,
+          "min_abs": 2.0955138206481934,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.419373512268066,
+          "min_abs": 1.4475889205932617,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 205.41995239257812,
+          "min_abs": 46.322845458984375,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.160438537597656,
+          "min_abs": 1.4763834599307302e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.160438537597656,
+          "min_abs": 1.4763834599307302e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/Slice_1_output_0_full_safe_div_2",
+          "max_abs": 138.54922485351562,
+          "min_abs": 9.238719940185547e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+          "max_abs": 19195.888671875,
+          "min_abs": 8.535394613318203e-13,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 98.9423828125,
+          "min_abs": 1.4208320379257202,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Add",
+          "max_abs": 98.9423828125,
+          "min_abs": 1.4208320379257202,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 9.946978569030762,
+          "min_abs": 1.1919865608215332,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 318.3033142089844,
+          "min_abs": 38.14356994628906,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 15.492812156677246,
+          "min_abs": 1.0662085969670443e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 15.492812156677246,
+          "min_abs": 1.0662085969670443e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/Slice_1_output_0_full_safe_div_3",
+          "max_abs": 131.15846252441406,
+          "min_abs": 1.1436641216278076e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+          "max_abs": 17202.54296875,
+          "min_abs": 1.3079676230987047e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 100.15469360351562,
+          "min_abs": 0.318307489156723,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Add",
+          "max_abs": 100.15469360351562,
+          "min_abs": 0.318307489156723,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 10.007731437683105,
+          "min_abs": 0.5641874670982361,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 320.2474060058594,
+          "min_abs": 18.053998947143555,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.296451568603516,
+          "min_abs": 2.942138053185772e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.296451568603516,
+          "min_abs": 2.942138053185772e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/Slice_1_output_0_full_safe_div_4",
+          "max_abs": 53.60496520996094,
+          "min_abs": 2.977997064590454e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+          "max_abs": 2873.4921875,
+          "min_abs": 8.868466516709361e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 30.944263458251953,
+          "min_abs": 0.10665245354175568,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Add",
+          "max_abs": 30.944263458251953,
+          "min_abs": 0.10665245354175568,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 5.5627570152282715,
+          "min_abs": 0.3265768587589264,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 178.0082244873047,
+          "min_abs": 10.450459480285645,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 9.764243125915527,
+          "min_abs": 5.585571670962963e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 9.764243125915527,
+          "min_abs": 5.585571670962963e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/Slice_1_output_0_full_safe_div_5",
+          "max_abs": 51.15570831298828,
+          "min_abs": 1.3627111911773682e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+          "max_abs": 2616.906494140625,
+          "min_abs": 1.8569817905600416e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 28.508798599243164,
+          "min_abs": 0.08080339431762695,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Add",
+          "max_abs": 28.508798599243164,
+          "min_abs": 0.08080339431762695,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 5.339363098144531,
+          "min_abs": 0.2842593789100647,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 170.859619140625,
+          "min_abs": 9.09630012512207,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.68322467803955,
+          "min_abs": 5.337011316441931e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.68322467803955,
+          "min_abs": 5.337011316441931e-06,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "sample": 1,
+      "vs_new_original_onnx_cpu": {
+        "relative_l2": 2.1585444709261893e-07,
+        "max_abs": 1.1444091796875e-05
+      },
+      "rms_ranges": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/Slice_1_output_0_full_safe_div_0",
+          "max_abs": 37.768760681152344,
+          "min_abs": 4.6938657760620117e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+          "max_abs": 1426.479248046875,
+          "min_abs": 2.2032375923686232e-13,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 14.94881534576416,
+          "min_abs": 3.380009412765503,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Add",
+          "max_abs": 14.94881534576416,
+          "min_abs": 3.380009412765503,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 3.8663697242736816,
+          "min_abs": 1.8384802341461182,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 123.72383117675781,
+          "min_abs": 58.83136749267578,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.381743431091309,
+          "min_abs": 1.7192759571571514e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.381743431091309,
+          "min_abs": 1.7192759571571514e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/Slice_1_output_0_full_safe_div_1",
+          "max_abs": 72.1971435546875,
+          "min_abs": 6.705522537231445e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+          "max_abs": 5212.427734375,
+          "min_abs": 4.496403249731884e-15,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 43.107730865478516,
+          "min_abs": 1.983514428138733,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Add",
+          "max_abs": 43.107730865478516,
+          "min_abs": 1.983514428138733,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.565647602081299,
+          "min_abs": 1.4083729982376099,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 210.10072326660156,
+          "min_abs": 45.067935943603516,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.949319839477539,
+          "min_abs": 2.4420273803116288e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.949319839477539,
+          "min_abs": 2.4420273803116288e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/Slice_1_output_0_full_safe_div_2",
+          "max_abs": 156.56085205078125,
+          "min_abs": 7.063150405883789e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+          "max_abs": 24511.30078125,
+          "min_abs": 4.9888093656136334e-11,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 118.5688247680664,
+          "min_abs": 1.4900206327438354,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Add",
+          "max_abs": 118.5688247680664,
+          "min_abs": 1.4900206327438354,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 10.888931274414062,
+          "min_abs": 1.2206640243530273,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 348.44580078125,
+          "min_abs": 39.061248779296875,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 14.67035961151123,
+          "min_abs": 1.1790948519774247e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 14.67035961151123,
+          "min_abs": 1.1790948519774247e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/Slice_1_output_0_full_safe_div_3",
+          "max_abs": 138.19125366210938,
+          "min_abs": 1.5381723642349243e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+          "max_abs": 19096.822265625,
+          "min_abs": 2.3659740833181786e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 112.79991912841797,
+          "min_abs": 0.32545730471611023,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Add",
+          "max_abs": 112.79991912841797,
+          "min_abs": 0.32545730471611023,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 10.62073040008545,
+          "min_abs": 0.5704886317253113,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 339.8633728027344,
+          "min_abs": 18.25563621520996,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.331597328186035,
+          "min_abs": 3.108864802925382e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.331597328186035,
+          "min_abs": 3.108864802925382e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/Slice_1_output_0_full_safe_div_4",
+          "max_abs": 63.679603576660156,
+          "min_abs": 2.045184373855591e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+          "max_abs": 4055.091796875,
+          "min_abs": 4.182779123063085e-12,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 41.14152908325195,
+          "min_abs": 0.1078295186161995,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Add",
+          "max_abs": 41.14152908325195,
+          "min_abs": 0.1078295186161995,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.414166450500488,
+          "min_abs": 0.32837405800819397,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 205.25332641601562,
+          "min_abs": 10.507969856262207,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 10.058968544006348,
+          "min_abs": 3.9700457818980794e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 10.058968544006348,
+          "min_abs": 3.9700457818980794e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/Slice_1_output_0_full_safe_div_5",
+          "max_abs": 59.90568923950195,
+          "min_abs": 1.6257166862487793e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+          "max_abs": 3588.691650390625,
+          "min_abs": 2.642954743947712e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 38.61541748046875,
+          "min_abs": 0.08330558240413666,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Add",
+          "max_abs": 38.61541748046875,
+          "min_abs": 0.08330558240413666,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.214130401611328,
+          "min_abs": 0.2886270582675934,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 198.8521728515625,
+          "min_abs": 9.236065864562988,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.643475532531738,
+          "min_abs": 4.9110831241705455e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.643475532531738,
+          "min_abs": 4.9110831241705455e-06,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "vs_new_original_onnx_cpu": {
+        "relative_l2": 2.1553804745534344e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "rms_ranges": [
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/Slice_1_output_0_full_safe_div_0",
+          "max_abs": 37.21345138549805,
+          "min_abs": 3.6228448152542114e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+          "max_abs": 1384.8409423828125,
+          "min_abs": 1.3125004555414321e-13,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 12.263495445251465,
+          "min_abs": 3.131305694580078,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Add",
+          "max_abs": 12.263495445251465,
+          "min_abs": 3.131305694580078,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 3.501927375793457,
+          "min_abs": 1.7695496082305908,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 112.06167602539062,
+          "min_abs": 56.625587463378906,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.72892951965332,
+          "min_abs": 1.7498553006589646e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+          "max_abs": 13.72892951965332,
+          "min_abs": 1.7498553006589646e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/Slice_1_output_0_full_safe_div_1",
+          "max_abs": 68.18357849121094,
+          "min_abs": 2.7194619178771973e-07,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+          "max_abs": 4649.00048828125,
+          "min_abs": 7.395473122784324e-14,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 39.89594650268555,
+          "min_abs": 2.057342767715454,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Add",
+          "max_abs": 39.89594650268555,
+          "min_abs": 2.057342767715454,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.316323757171631,
+          "min_abs": 1.4343440532684326,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 202.1223602294922,
+          "min_abs": 45.899009704589844,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.172472953796387,
+          "min_abs": 9.185038862824513e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+          "max_abs": 13.172472953796387,
+          "min_abs": 9.185038862824513e-08,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/Slice_1_output_0_full_safe_div_2",
+          "max_abs": 152.61370849609375,
+          "min_abs": 5.607958883047104e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+          "max_abs": 23290.943359375,
+          "min_abs": 3.1449203241606938e-09,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 109.8516616821289,
+          "min_abs": 1.8165396451950073,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Add",
+          "max_abs": 109.8516616821289,
+          "min_abs": 1.8165396451950073,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 10.481014251708984,
+          "min_abs": 1.3477905988693237,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 335.3924560546875,
+          "min_abs": 43.12929916381836,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 14.703369140625,
+          "min_abs": 1.0125109838554636e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+          "max_abs": 14.703369140625,
+          "min_abs": 1.0125109838554636e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/Slice_1_output_0_full_safe_div_3",
+          "max_abs": 144.29180908203125,
+          "min_abs": 8.195638656616211e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+          "max_abs": 20820.126953125,
+          "min_abs": 6.716849298982197e-11,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 122.51296997070312,
+          "min_abs": 0.4256855845451355,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Add",
+          "max_abs": 122.51296997070312,
+          "min_abs": 0.4256855845451355,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 11.068557739257812,
+          "min_abs": 0.6524458527565002,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 354.19384765625,
+          "min_abs": 20.878267288208008,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.307990074157715,
+          "min_abs": 1.059861688190722e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+          "max_abs": 13.307990074157715,
+          "min_abs": 1.059861688190722e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/Slice_1_output_0_full_safe_div_4",
+          "max_abs": 70.48290252685547,
+          "min_abs": 1.734122633934021e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+          "max_abs": 4967.83935546875,
+          "min_abs": 3.0071811707443885e-10,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+          "max_abs": 48.00356674194336,
+          "min_abs": 0.1105407252907753,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Add",
+          "max_abs": 48.00356674194336,
+          "min_abs": 0.1105407252907753,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.928460597991943,
+          "min_abs": 0.3324766457080841,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt",
+          "max_abs": 221.7107391357422,
+          "min_abs": 10.639252662658691,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 10.228092193603516,
+          "min_abs": 4.2882120396825485e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+          "max_abs": 10.228092193603516,
+          "min_abs": 4.2882120396825485e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/Slice_1_output_0_full_safe_div_5",
+          "max_abs": 65.13351440429688,
+          "min_abs": 8.678063750267029e-06,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+          "max_abs": 4242.37451171875,
+          "min_abs": 7.53087869842517e-11,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+          "max_abs": 46.56153869628906,
+          "min_abs": 0.0809379443526268,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Add",
+          "max_abs": 46.56153869628906,
+          "min_abs": 0.0809379443526268,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+          "max_abs": 6.823601722717285,
+          "min_abs": 0.2844959497451782,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt",
+          "max_abs": 218.35525512695312,
+          "min_abs": 9.103870391845703,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.715167045593262,
+          "min_abs": 1.9987344785477035e-05,
+          "finite": true
+        },
+        {
+          "name": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+          "max_abs": 9.715167045593262,
+          "min_abs": 1.9987344785477035e-05,
+          "finite": true
+        }
+      ]
+    }
+  ],
+  "formula": "x / (32 * sqrt(mean((x/32)^2) + epsilon/1024)); numerator and trained weights unchanged",
+  "reason": "Restoring mean(x^2) before sqrt overflows FP16 for final87k. Restore scale after sqrt instead.",
+  "scope": "CPU equivalence and selected RMS intermediates for 3 supplied inputs only. Actual compiler/FP16/NPU must be rechecked.",
+  "input_sha256": "bd27eb403556bb0f4adfa1aecf31265a19ab1c4f0d5a0ef8e6fc8f31aecb93d1",
+  "rms_changes": [
+    {
+      "power": "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/Slice_1_output_0_full_safe_div_0",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Pow",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/ReduceMean",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Add",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Sqrt",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div",
+        "/enc/g_a/nrms_block.0/blocks/blocks.0/norm/Div"
+      ]
+    },
+    {
+      "power": "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/Slice_1_output_0_full_safe_div_1",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Pow",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/ReduceMean",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Add",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Sqrt",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div",
+        "/enc/g_a/nrms_block.0/blocks/blocks.1/norm/Div"
+      ]
+    },
+    {
+      "power": "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/Slice_1_output_0_full_safe_div_2",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Pow",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/ReduceMean",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Add",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Sqrt",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div",
+        "/enc/g_a/nrms_block.1/blocks/blocks.0/norm/Div"
+      ]
+    },
+    {
+      "power": "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/Slice_1_output_0_full_safe_div_3",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Pow",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/ReduceMean",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Add",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Sqrt",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div",
+        "/enc/g_a/nrms_block.1/blocks/blocks.1/norm/Div"
+      ]
+    },
+    {
+      "power": "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/Slice_1_output_0_full_safe_div_4",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Pow",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/ReduceMean",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Add",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Sqrt",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div",
+        "/enc/g_a/nrms_block.2/blocks/blocks.0/norm/Div"
+      ]
+    },
+    {
+      "power": "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+      "epsilon": 9.99999993922529e-09,
+      "scaled_epsilon": 9.765624940649698e-12,
+      "debug_outputs": [
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/Slice_1_output_0_full_safe_div_5",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Pow",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/ReduceMean",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Add",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt_full_safe_scaled",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Sqrt",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div",
+        "/enc/g_a/nrms_block.2/blocks/blocks.1/norm/Div"
+      ]
+    }
+  ],
+  "working_initializers_preserved": true,
+  "output_sha256": "5dd556fb2dcea9fe2889a3aceb4fa576bd4ce0ed5df8df55879b0131d5f78f27",
+  "output_bytes": 77951971,
+  "fp16_note": "Scaled epsilon is below FP16 subnormal minimum. Original epsilon 1e-8 is also below it. CPU equivalence is verified, but compiler fusion, underflow and unseen inputs require actual NPU validation. No clipping or learned parameter changes."
+}

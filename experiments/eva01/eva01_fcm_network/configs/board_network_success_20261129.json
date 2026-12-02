@@ -1,0 +1,25 @@
+{
+  "state": "completed_user_board_log",
+  "source_log": "runs/mac_network_20261129_162640_30960.log",
+  "board_run": "board_20261129_162647_674637",
+  "input": "same normalized fixed photo, warmup0, 3 calls; not camera",
+  "detections_each_call": [
+    40,
+    40,
+    40
+  ],
+  "payload_bytes_each_call": [
+    10385,
+    10385,
+    10385
+  ],
+  "medians_ms": {
+    "rtt_ms": 1246.095852999133,
+    "server_ms": 1151.89,
+    "transport_and_unmeasured_ms": 98.38922399970124,
+    "encode_ms": 1926.8903539996245,
+    "normalized_input_to_response_ms": 3148.336209000263
+  },
+  "first_normalized_input_to_response_ms": 4156.83,
+  "note": "Stage medians are not added. Server score threshold in supplied protocol0.25; not the earlier0.3 comparison. Actual board pipeline and TCP responses succeeded; no mAP or camera validation."
+}

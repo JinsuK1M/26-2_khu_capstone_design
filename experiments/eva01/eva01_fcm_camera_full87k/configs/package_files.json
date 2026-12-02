@@ -1,0 +1,37 @@
+{
+  "training_pair": "L100_full87k",
+  "files": {
+    "README.txt": {
+      "bytes": 2963,
+      "sha256": "4a19d8a7f28973c46982825a4849ff01f2cbcb76959e7b5ea42503afff295141"
+    },
+    "src/board_encoder.py": {
+      "bytes": 6431,
+      "sha256": "538e7e9c38277dcbe7bc6adbed8970c7c0221f4189e38854ac64a0ed8cb15c0f"
+    },
+    "src/live_camera.py": {
+      "bytes": 13269,
+      "sha256": "7f1424b468ce09c1c4e31ea25fe88df96a31fcaf55631cf38b4436b0ee966912"
+    },
+    "src/preview.py": {
+      "bytes": 5709,
+      "sha256": "c615d6627bc766c5d2cac0b3e79d28e213346703b0def04f3d9e86a1d6468c75"
+    },
+    "vendor/check_network.py": {
+      "bytes": 9936,
+      "sha256": "3a1c693ee43bf507bff41c3a331050c485a71230762a4f43669312bfaa495a6b"
+    },
+    "vendor/eva_send_test.py": {
+      "bytes": 5238,
+      "sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672"
+    },
+    "configs/provenance.json": {
+      "bytes": 1070,
+      "sha256": "129f2a6e94ce459e1b3c6382ee266228da7a3382468efc0ac4def4d53e516ca5"
+    },
+    "configs/camera_dependencies.json": {
+      "bytes": 392,
+      "sha256": "0531af90ea3dbb3139a0a8f3fbd64f34d3f60dbe92fea93bf6a65ae33528a96b"
+    }
+  }
+}

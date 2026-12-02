@@ -1,0 +1,7 @@
+{
+  "scope": "Local bash regression of actual remote folder creation block. No board/NPU inference.",
+  "fresh_install_without_runs_passed": true,
+  "next_run_preserves_prior_folder": true,
+  "duplicate_run_id_rejected": true,
+  "package_note": "remote_check.sh is sent through SSH stdin from Mac. Existing archive and board-installed assets are unchanged."
+}

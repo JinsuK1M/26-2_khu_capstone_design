@@ -1,0 +1,16 @@
+{
+  "state": "local_checks_passed",
+  "date": "2026-11-29",
+  "unittest_count": 4,
+  "checks": [
+    "real OpenCV NV12 preprocessing exactly follows direct336 RGB normalization and normalized-zero352 pad",
+    "latest-slot selection keeps newest complete frame and detects partial EOF",
+    "mock camera/NPU/server loop preserves camera IDs and orig_hw960x1280, writes results and closes resources",
+    "fixture SCP/SSH installs all declared code including old helper and opens loopback8086 forwarding",
+    "Python3.10 AST syntax, Bash syntax, archive member sizes/SHA256"
+  ],
+  "actual_camera_tested": false,
+  "actual_npu_and_server_in_new_camera_loop_tested": false,
+  "existing_fixed_photo_pipeline": "actual board TCP full path completed in user log 2026-11-29 16:27",
+  "camera_tools_archive_sha256": "dc8ca3de560141a9dd2cfb80a047145391f28ff0889829802ac00d2bc46b08d4"
+}

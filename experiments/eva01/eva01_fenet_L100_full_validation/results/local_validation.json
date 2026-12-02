@@ -1,0 +1,129 @@
+{
+  "state": "completed",
+  "scope": "Mac CPU sample checks only; no RKNN/NPU/live server/mAP validation.",
+  "samples": [
+    {
+      "sample": 0,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.271573828685964e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "stable_rms32_onnx_vs_torch": {
+        "relative_l2": 3.410101961515357e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "golden_y_vs_torch": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "std": 4.450094223022461,
+      "mean": 0.2237732708454132,
+      "golden_stats_equal": true,
+      "qp": {
+        "20": {
+          "supplied_bitstream_bytes": 6807,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        },
+        "25": {
+          "supplied_bitstream_bytes": 3447,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    },
+    {
+      "sample": 1,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.208105068898789e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "stable_rms32_onnx_vs_torch": {
+        "relative_l2": 3.363471718623301e-07,
+        "max_abs": 1.5854835510253906e-05
+      },
+      "golden_y_vs_torch": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "std": 4.536197185516357,
+      "mean": 0.15851974487304688,
+      "golden_stats_equal": true,
+      "qp": {
+        "20": {
+          "supplied_bitstream_bytes": 7654,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        },
+        "25": {
+          "supplied_bitstream_bytes": 4231,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "original_onnx_vs_torch": {
+        "relative_l2": 3.210092449147033e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "stable_rms32_onnx_vs_torch": {
+        "relative_l2": 3.3211522578744685e-07,
+        "max_abs": 1.9073486328125e-05
+      },
+      "golden_y_vs_torch": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "quantized_frame_equal": true,
+      "yuv_bytes_equal": true,
+      "std": 4.870428085327148,
+      "mean": 0.22369728982448578,
+      "golden_stats_equal": true,
+      "qp": {
+        "20": {
+          "supplied_bitstream_bytes": 7793,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        },
+        "25": {
+          "supplied_bitstream_bytes": 4254,
+          "restored_exact_equal": true,
+          "restored_error": {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "original_onnx_sha256": "bd27eb403556bb0f4adfa1aecf31265a19ab1c4f0d5a0ef8e6fc8f31aecb93d1",
+  "candidate_onnx_sha256": "5dd556fb2dcea9fe2889a3aceb4fa576bd4ce0ed5df8df55879b0131d5f78f27",
+  "original_vs_torch_relative_l2_max": 3.271573828685964e-07,
+  "stable_rms32_vs_original_relative_l2_max": 2.1829780152542383e-07,
+  "selected_rms_intermediate_max": 24511.30078125,
+  "fp16_finite_limit": 65504,
+  "range_scope": "Only the converter-selected RMS square/mean intermediates for 3 supplied samples; not a proof for all operations or camera scenes.",
+  "hm_note": "Provided decoded frames used locally. Actual HM encode/decode must be checked on board.",
+  "archive_provenance": "FENet and DRNet combined ZIP. User says likely combined. Sender outer archive hash confirmation pending; self-contained spec is not independent provenance authentication."
+}

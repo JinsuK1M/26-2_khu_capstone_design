@@ -1,0 +1,13 @@
+{
+  "source_sha256": "fecc0905f9dcb568d1276b16c8735e4ebff21d3e5e25dd1ba4ae16ca4f5ec10f",
+  "layout": "NHWC",
+  "shape": [
+    1,
+    160,
+    160,
+    320
+  ],
+  "dtype": "float32",
+  "weights": "임의 가중치",
+  "run": "/home/youngcc/yolox_project/experiments/large_model_cbinternimage_h/runs/stem_20261123_153100_459943"
+}

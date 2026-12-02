@@ -4,3 +4,21 @@
 **/reports/
 **/transfers/
 *.whl
+
+# Small project integration sources only; pretrained vendor trees stay excluded.
+!eva01_fcm_network/vendor/
+eva01_fcm_network/vendor/*
+!eva01_fcm_network/vendor/eva_send_test.py
+!eva01_fcm_network/vendor/eva_protocol.md
+!eva01_fcm_network_full87k/vendor/
+eva01_fcm_network_full87k/vendor/*
+!eva01_fcm_network_full87k/vendor/eva_send_test.py
+!eva01_fcm_network_full87k/vendor/eva_protocol.md
+!eva01_fcm_camera/vendor/
+eva01_fcm_camera/vendor/*
+!eva01_fcm_camera/vendor/eva_send_test.py
+!eva01_fcm_camera/vendor/check_network.py
+!eva01_fcm_camera_full87k/vendor/
+eva01_fcm_camera_full87k/vendor/*
+!eva01_fcm_camera_full87k/vendor/eva_send_test.py
+!eva01_fcm_camera_full87k/vendor/check_network.py

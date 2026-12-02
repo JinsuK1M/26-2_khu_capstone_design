@@ -1,0 +1,16 @@
+{
+  "source": "server teammate attachments, 2026-11-29",
+  "vendor_client_sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672",
+  "vendor_protocol_sha256": "e2b04704d7326db380f7503a3679334bf82e8e62988825607e4cdc9c1ab44d2e",
+  "training_pair": "L100_full87k",
+  "server_host": "100.90.83.29",
+  "server_port": 9997,
+  "scope": "Fixed-photo TCP integration. Not camera, mAP, or formal benchmark.",
+  "validation_run": "board_full_20261130_092552_42130",
+  "validation_report_sha256": "b5757b1017bc0e19c581293586546a3eb7575eb6db29b8740795351c1aea9042",
+  "build_report_sha256": "aa6c572fb449cd7e15dbf4b1d32d3efec593f7be833a9aae216d44b169a15700",
+  "fenet_rknn_sha256": "a8074a39bb01eb12c480e40c14b2109add7aaf5e6927ac5414ca945577bc2e54",
+  "fenet_onnx_sha256": "5dd556fb2dcea9fe2889a3aceb4fa576bd4ce0ed5df8df55879b0131d5f78f27",
+  "expected_server_drnet_torchscript_sha256": "c4bad0d56ade1a576c0c6aa653922219e009fd03fdc856fa76bba82d77ce4ead",
+  "expected_server_drnet_onnx_sha256": "426de18adf86a435c957816da9bb0c07d9c27e3904d6281ad07ee7bbf962d560"
+}

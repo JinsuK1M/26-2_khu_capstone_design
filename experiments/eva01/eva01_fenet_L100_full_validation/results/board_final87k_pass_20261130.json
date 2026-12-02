@@ -1,0 +1,16 @@
+{
+  "state": "actual_board_validation_completed",
+  "run": "board_full_20261130_092552_42130",
+  "verified_download_files": 41,
+  "rknn_sha256": "a8074a39bb01eb12c480e40c14b2109add7aaf5e6927ac5414ca945577bc2e54",
+  "fenet_sample_relative_l2_pct": [
+    0.06311507172382369,
+    0.06082087371367136,
+    0.059688300670265926
+  ],
+  "prefix_fenet_chain_median_ms": 1473.0483380000123,
+  "chain_vs_cpu_relative_l2_pct": 0.5939898747700345,
+  "golden_samples_3_qps_2_exact_match": true,
+  "scope": "Sample numerical checks, fixed normalized image prefix→FENet and supplied CPU-golden HM tests. No final87k live network/camera, DRNet detection or mAP measured.",
+  "production_replaced": false
+}

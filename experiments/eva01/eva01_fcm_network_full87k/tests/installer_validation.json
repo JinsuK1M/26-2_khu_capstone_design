@@ -1,0 +1,13 @@
+{
+  "scope": "Local actual shell installer with fake HOME/flock. No board inference or server request.",
+  "checks": [
+    {
+      "case": "actual_installer_fresh_and_repeat_preserving_old20k",
+      "passed": true
+    },
+    {
+      "case": "mismatched_existing_file_rejected_before_run",
+      "passed": true
+    }
+  ]
+}

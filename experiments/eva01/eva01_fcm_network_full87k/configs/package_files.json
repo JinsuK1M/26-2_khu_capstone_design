@@ -1,0 +1,29 @@
+{
+  "training_pair": "L100_full87k",
+  "files": {
+    "README.txt": {
+      "bytes": 2735,
+      "sha256": "191eaa748e20b6a2b0911e17a749c35be35d7008d9e106f52873b7360c8928e1"
+    },
+    "src/board_encoder.py": {
+      "bytes": 6431,
+      "sha256": "538e7e9c38277dcbe7bc6adbed8970c7c0221f4189e38854ac64a0ed8cb15c0f"
+    },
+    "src/check_network.py": {
+      "bytes": 9936,
+      "sha256": "3a1c693ee43bf507bff41c3a331050c485a71230762a4f43669312bfaa495a6b"
+    },
+    "vendor/eva_protocol.md": {
+      "bytes": 3364,
+      "sha256": "e2b04704d7326db380f7503a3679334bf82e8e62988825607e4cdc9c1ab44d2e"
+    },
+    "vendor/eva_send_test.py": {
+      "bytes": 5238,
+      "sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672"
+    },
+    "configs/provenance.json": {
+      "bytes": 1070,
+      "sha256": "129f2a6e94ce459e1b3c6382ee266228da7a3382468efc0ac4def4d53e516ca5"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "network_module_sha256": "292b5f7ebbdcc2b6d2c7223b0bd91c09d07f2b0e85907c8c657fb5c7a24abec1",
+  "vendor_client_sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672",
+  "scope": "camera integration reuses physically validated board network implementation; actual new camera path not yet tested"
+}

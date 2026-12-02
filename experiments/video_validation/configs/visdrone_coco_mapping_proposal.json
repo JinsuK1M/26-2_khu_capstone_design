@@ -1,0 +1,82 @@
+{
+  "status": "proposal_pending_annotation_inspection",
+  "evaluation": "COCO-overlapping category subset; not official VisDrone 10-class score",
+  "classes": [
+    {
+      "visdrone_ids": [
+        1,
+        2
+      ],
+      "visdrone_names": [
+        "pedestrian",
+        "people"
+      ],
+      "coco_name": "person",
+      "coco_category_id": 1
+    },
+    {
+      "visdrone_ids": [
+        3
+      ],
+      "visdrone_names": [
+        "bicycle"
+      ],
+      "coco_name": "bicycle",
+      "coco_category_id": 2
+    },
+    {
+      "visdrone_ids": [
+        4
+      ],
+      "visdrone_names": [
+        "car"
+      ],
+      "coco_name": "car",
+      "coco_category_id": 3
+    },
+    {
+      "visdrone_ids": [
+        6
+      ],
+      "visdrone_names": [
+        "truck"
+      ],
+      "coco_name": "truck",
+      "coco_category_id": 8
+    },
+    {
+      "visdrone_ids": [
+        9
+      ],
+      "visdrone_names": [
+        "bus"
+      ],
+      "coco_name": "bus",
+      "coco_category_id": 6
+    },
+    {
+      "visdrone_ids": [
+        10
+      ],
+      "visdrone_names": [
+        "motor"
+      ],
+      "coco_name": "motorcycle",
+      "coco_category_id": 4
+    }
+  ],
+  "excluded_category_ids": [
+    0,
+    5,
+    7,
+    8,
+    11
+  ],
+  "rules": [
+    "Do not treat excluded-category objects or official ignored regions as empty negative background without an explicit ignore policy.",
+    "Respect annotation score=0 exclusions and official region handling.",
+    "Freeze mapping and sequence selection before comparing model results.",
+    "Offline accuracy must process every selected annotated frame; timed playback must separately record source pacing and dropped frames."
+  ],
+  "native_fps": null
+}

@@ -1,0 +1,29 @@
+{
+  "state": "actual_camera_completed",
+  "training_pair": "L100_full87k",
+  "run": "camera_full_20261130_102004_42954",
+  "verified_files": 12,
+  "report_sha256": "5b314af6f0f87855dc11066889bd1a19e62d1eaf7418da146416526b0ae5a80e",
+  "configured_duration_s": 60.0,
+  "processed_frames": 19,
+  "read_frames": 904,
+  "unselected_read_frames": 885,
+  "medians": {
+    "preprocess_ms": 15.648956000404723,
+    "encode_ms": 1850.3158129997246,
+    "rtt_ms": 1236.9489459997567,
+    "server_ms": 1142.16,
+    "process_ms": 3097.199563999311,
+    "host_receive_to_result_ms": 3126.3992909998706,
+    "payload_bytes": 7827
+  },
+  "payload_range_bytes": [
+    7337,
+    8339
+  ],
+  "payload_total_bytes": 149980,
+  "reduction_vs_float32_k4_at_median_pct": 99.71286421158904,
+  "scope": "실제 카메라 연속 동작 확인. 사용자 공간의 프레임 읽기 완료 시각부터 계측. 센서 노출/드라이버 버퍼 시간 미포함. 첫 호출 포함. 그리기/JPEG/브라우저 지연은 처리시간 제외. mAP·정식 성능 비교 아님.",
+  "server_version_assurance": "Server model version follows teammate confirmation; no mandatory DRNet hash echo in current wire protocol.",
+  "preview_note": "Preview HTTP server closes before final report; subsequent SSH forwarded-channel refused messages are consistent with browser polling after preview shutdown."
+}

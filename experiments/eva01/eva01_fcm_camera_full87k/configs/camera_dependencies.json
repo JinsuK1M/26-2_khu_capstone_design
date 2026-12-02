@@ -1,0 +1,6 @@
+{
+  "network_module_sha256": "3a1c693ee43bf507bff41c3a331050c485a71230762a4f43669312bfaa495a6b",
+  "vendor_client_sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672",
+  "board_encoder_sha256": "538e7e9c38277dcbe7bc6adbed8970c7c0221f4189e38854ac64a0ed8cb15c0f",
+  "scope": "Reuses actual full87k fixed-photo network path. New camera runtime must be tested on board."
+}

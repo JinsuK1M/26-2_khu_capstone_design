@@ -1,6 +1,32 @@
-# EVA-01 보드 분할 실행 검증
+# EVA-01 보드 분할 실행
 
-현재 선택한 보드 경로는 `eva01_board_k4_layout_v2`다. 공식 COCO 탐지 가중치의 앞 4개 블록을 RKNN으로 실행했다. 서버 담당자 메시지로 사진1장의 무압축 보드 특징→나머지 모델 연결 성공을 확인했다. EVA용 FCM 학습·통합·mAP는 아직 확인하지 않았다. 기존 YOLOX 실험과 별도 폴더로 관리한다.
+현재 경로는 **입력 336×336 직접 리사이즈 → 정규화 후 352×352 패딩 → EVA 앞 4블록 → 최종 87k FENet → 10비트 양자화와 192×192 타일 → HM QP20 → 서버 최종 DRNet과 나머지 검출**이다. 보드 prefix는 `eva01_board_k4_layout_v2`를 사용하며 일부 배열 전환은 CPU가 수행한다.
+
+## 최종 학습판 검증 완료
+
+| 구분 | 결과 | 근거 |
+|---|---|---|
+| FENet NPU | CPU 기준 상대 L2 0.0597~0.0631% | [실제 보드 검사](eva01_fenet_L100_full_validation/results/board_final87k_pass_20261130.json) |
+| 앞 4블록과 FENet | API 중앙값 1,473.05ms, 누적 상대 L2 0.5940% | 위 보드 검사, 예열 3회 후 5회 |
+| 골든 코덱 | 샘플 3개 × QP20/25 일치 | 양자화, HM 비트스트림, 복호와 통계 복원 |
+| 고정 사진 서버 연결 | 3회 모두 검출 응답, HM 7,578B | [연결 결과](eva01_fcm_network_full87k/configs/board_network_success_20261130.json) |
+| 카메라 연결 | 60초 설정, 19프레임, 처리 중앙값 3,097.20ms | [카메라 결과](eva01_fcm_camera_full87k/configs/board_camera_success_20261130.json) |
+
+최종판 전체 경로의 mAP와 소비 전력, 장시간 안정성은 측정하지 않았다. 서버 DRNet 버전은 담당자가 확인했으며 현재 프로토콜에 필수 모델 해시 응답은 없다. EVA 전체 백본 CPU 실행은 성공했으므로 보드 단독 실행 불가를 주장하지 않는다. 640 CPU 백본 결과를 336 보드와 서버 연결 시간의 속도 향상 배수로 비교하지 않는다.
+
+## 추가 코드
+
+- [최종 FENet 범위 검사와 안정화](eva01_fenet_L100_full_validation/README.txt)
+- [최종 고정 사진 통신](eva01_fcm_network_full87k/README.txt)
+- [최종 카메라](eva01_fcm_camera_full87k/README.txt)
+- [20k 통신 스냅샷](eva01_fcm_network/README.txt), [20k 카메라 스냅샷](eva01_fcm_camera/README.txt)
+- [현재 실행 전제와 버전 구분](../../docs/eva01_full87k.md)
+
+각 폴더의 `README.txt`와 개발 검사 JSON은 작성 당시 단계도 포함한다. 최신 성공 여부는 위 결과와 현재 실행 전제 문서로 판단한다. 원본 20k 경로와 최종 87k 경로는 서로 다른 폴더로 유지한다.
+
+## 이전 단계 기록
+
+아래는 앞 4블록 검사, 특징 수집과 20k 도입 당시의 기록이다. 아래의 ‘아직 미통합’이나 ‘다음 단계’는 당시 상태이며 최종판의 현재 상태가 아니다.
 
 ## 구현과 검증 범위
 

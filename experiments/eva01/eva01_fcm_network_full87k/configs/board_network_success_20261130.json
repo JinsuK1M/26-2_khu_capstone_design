@@ -1,0 +1,21 @@
+{
+  "state": "actual_board_fixed_photo_network_completed",
+  "download_manifest_files_verified": 17,
+  "run": "network_full_20261130_101524_42725",
+  "report_sha256": "15aac0defb7d66eba1e4359c405009509da97d2dfae76c3eea1657c14e1ab975",
+  "medians": {
+    "rtt_ms": 1315.8622529999775,
+    "server_ms": 1139.69,
+    "transport_and_unmeasured_ms": 168.26021500025422,
+    "encode_ms": 1869.0278219996799,
+    "normalized_input_to_response_ms": 3207.3926629996095
+  },
+  "payload_bytes": 7578,
+  "detections_per_call": [
+    40,
+    40,
+    40
+  ],
+  "scope": "동일 고정 사진 TCP 연결 확인. 최종87k FENet으로 정규화 입력부터 실제 k4/FENet/HM/송신/응답 수신까지. 워밍업 없음(첫 호출 포함). 파일읽기/촬영/전처리/초기화/결과그림/결과저장 제외. 센서 E2E/mAP/정식 성능 비교 아님.",
+  "server_pair_note": "User reports final DRNet server is ready. Current protocol has no mandatory model hash echo; pair version is not independently authenticated."
+}

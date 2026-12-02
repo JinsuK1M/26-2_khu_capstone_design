@@ -1,0 +1,27 @@
+{
+  "state": "local_source_checks_passed",
+  "source_files_copied_and_byte_compared": 222,
+  "syntax_checks": {
+    "python": 116,
+    "shell": 17,
+    "json": 69
+  },
+  "mock_tests": {
+    "20k_network_and_launcher": 5,
+    "full87k_network": 4,
+    "20k_camera_and_launcher": 4,
+    "full87k_camera": 3,
+    "total": 16
+  },
+  "test_environments": {
+    "network": "bundled Python 3.12",
+    "camera": "existing EVA Python 3.12 environment with OpenCV 4.10.0"
+  },
+  "test_input_note": "Mock tests were run against the original working source with its external golden/archive fixtures. Copied source files were verified byte-identical. Git excludes model and binary fixtures.",
+  "not_performed": [
+    "new physical board run",
+    "new server integration run",
+    "new mAP evaluation"
+  ],
+  "credential_pattern_scan": "no matching private-key or token literals in planned source files"
+}

@@ -1,0 +1,34 @@
+{
+  "eva01_fcm_camera/README.txt": {
+    "bytes": 3209,
+    "sha256": "bdf70d828542214b0fb3a374c74dae6b2a265370bd3c061218d8960f4a0334f4"
+  },
+  "eva01_fcm_camera/src/live_camera.py": {
+    "bytes": 12481,
+    "sha256": "8dacc7bea6b736e9018dab70f7bbf0a047549842c4bd5bdc121b57349b16df27"
+  },
+  "eva01_fcm_camera/src/preview.py": {
+    "bytes": 5696,
+    "sha256": "b829cc417b3af220f312d811c9b4f0776b8410a3a08143db36af9161beb72f4b"
+  },
+  "eva01_fcm_camera/vendor/check_network.py": {
+    "bytes": 15366,
+    "sha256": "292b5f7ebbdcc2b6d2c7223b0bd91c09d07f2b0e85907c8c657fb5c7a24abec1"
+  },
+  "eva01_fcm_camera/vendor/eva_send_test.py": {
+    "bytes": 5238,
+    "sha256": "37304afb18b518684236ba8590c022fe8a421ebff63a3b7c20f6501cae39b672"
+  },
+  "eva01_fcm_camera/configs/provenance.json": {
+    "bytes": 516,
+    "sha256": "79e3555b0a3419e40a0d0b723d842e0790ab2a1e2860d8298a69e8e04f3f04f4"
+  },
+  "eva01_fcm_camera/configs/camera_dependencies.json": {
+    "bytes": 321,
+    "sha256": "4639cf923c63601b50659a3308705e02bdd2c689f7db5495cec635c6119d4e9f"
+  },
+  "eva01_fenet_scaled_rms_v1/src/check_board_encode_path.py": {
+    "bytes": 11670,
+    "sha256": "788d4ab82e357803662aa2294517cfd442f34178fb7cf32a0e71b814e9cdb63c"
+  }
+}
